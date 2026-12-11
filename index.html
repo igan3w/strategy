@@ -690,6 +690,213 @@
     @media (max-width: 1120px) {
       .s3-grid { grid-template-columns: 1fr; }
     }
+
+    /* v2.0 4-Tab Workbench, Searchable Combobox, Counter-Argument, Goal Sim, Field Matcher & Pin Board */
+    .wb-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 16px 0 16px;
+      background: linear-gradient(180deg, #f8fbff, #edf4ff);
+      border-bottom: 1px solid var(--line);
+    }
+    .wb-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: rgba(255,255,255,0.65);
+      color: var(--ink-700);
+      padding: 8px 13px;
+      border-radius: 10px 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+      margin-bottom: -1px;
+    }
+    .wb-tab:hover { background: #ffffff; color: var(--blue-700); }
+    .wb-tab.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      border-color: var(--line);
+      border-top: 2.5px solid var(--blue-600);
+      box-shadow: 0 -2px 8px rgba(15,23,42,0.04);
+    }
+    .wb-tab-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .wb-pane { display: none; }
+    .wb-pane.active { display: block; }
+
+    .seg-live-strip {
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg-live-strip.live {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .wb-stack { display: flex; flex-direction: column; gap: 14px; }
+    .wb-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .wb-card-head {
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #f8fafc, #eff6ff);
+      border-bottom: 1px solid #dbeafe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #07225a;
+      flex-wrap: wrap;
+    }
+    .wb-card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .model-combo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .model-combo-input {
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-900);
+      background: #ffffff;
+      width: 240px;
+      outline: none;
+    }
+    .model-combo-input:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .model-spec-pill {
+      width: 100%;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: none;
+      line-height: 1.45;
+    }
+    .model-spec-pill.on { display: block; }
+
+    .tool-out-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .tool-out-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tool-pt {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.8px;
+    }
+    .tool-pt strong { display: block; color: #07225a; margin-bottom: 3px; font-size: 12px; }
+    .tool-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-btn-row .s3-action-btn { flex: 1; min-width: 140px; margin-top: 0; }
+    .s3-action-btn.copy { background: #059669; }
+    .s3-action-btn.copy:hover { background: #047857; }
+    .warn-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .pin-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 11px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pin-card.st-doing { border-left-color: #d97706; }
+    .pin-card.st-done { border-left-color: #059669; background: #f8fffb; }
+    .pin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pin-title { font-size: 13px; font-weight: 900; color: #0f172a; }
+    .pin-meta { font-size: 11px; color: #64748b; font-weight: 700; }
+    .pin-status-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .pin-status-btn.todo { background: #e2e8f0; color: #334155; }
+    .pin-status-btn.doing { background: #fef3c7; color: #92400e; }
+    .pin-status-btn.done { background: #d1fae5; color: #065f46; }
+    .pin-memo-row { display: flex; gap: 6px; align-items: center; }
+    .pin-memo-input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .bridge-btn.pin { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .bridge-btn.pin:hover { background: #d97706; color: #ffffff; border-color: #d97706; }
+    .btn-amber { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
+    .btn-amber:hover { background: #d97706; color: #ffffff; }
+
+    @media (max-width: 680px) {
+      .tool-out-grid { grid-template-columns: 1fr; }
+      .model-combo-input { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -719,12 +926,13 @@
       <div>
         <h1>
           오라테크 윈치·호이스트 시장 수요 레이더 &amp; 대화형 판매 전략실
-          <span class="carbon-chip">💎 실데이터 · 377종 카탈로그 연동 전략실</span>
+          <span class="carbon-chip" id="catalogCountChip">💎 실데이터 · 470+종 카탈로그 연동 전략실</span>
         </h1>
-        <p>실시간 키워드 ROAS · 선호 vs 비선호 스펙 판별 · 번들 객단가 &amp; B2B 공략 전략 대화형 코파일럿</p>
+        <p>실시간 키워드 ROAS · 선호 vs 비선호 스펙 판별 · 역공 논리 · 목표 순익 역산 · 실행 전략 추적</p>
       </div>
     </div>
     <div class="header-actions">
+      <button type="button" class="btn btn-amber" onclick="runTodayBriefing()">☀️ 오늘의 3분 브리핑</button>
       <button type="button" class="btn btn-glass" onclick="openPinModal()" id="btnAdminPin">🔐 사내 PIN 연동</button>
       <button type="button" class="btn btn-glass" onclick="openApiKeyModal()">🔑 API 키 설정</button>
       <button type="button" class="btn btn-glass" onclick="exportStrategyReport()">📄 전략 리포트 저장</button>
@@ -759,43 +967,262 @@
 
     <!-- Main 2-Column Workspace -->
     <section class="workspace-grid">
-      <!-- LEFT: Market Preference vs Non-Preference Radar + Live SVG ROAS Chart -->
+      <!-- LEFT: 4-Tab Strategy Workbench -->
       <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">🧭 시장 선호 vs 비선호 품목 실시간 판별 보드</div>
-          <span style="font-size:11.5px;font-weight:800;color:#1d4ed8;">카드 클릭 시 우측 AI와 즉시 전략 수립</span>
+        <div class="wb-tabs" id="wbTabsBar">
+          <button type="button" class="wb-tab active" data-tab="demand" onclick="switchWbTab('demand')">📊 수요·키워드</button>
+          <button type="button" class="wb-tab" data-tab="season" onclick="switchWbTab('season')">📅 시즌·번들·목표</button>
+          <button type="button" class="wb-tab" data-tab="sales" onclick="switchWbTab('sales')">⚔️ 영업·역공 도구</button>
+          <button type="button" class="wb-tab" data-tab="pins" onclick="switchWbTab('pins')">📌 실행 전략 <span class="wb-tab-badge" id="pinCountBadge">0</span></button>
         </div>
+
         <div class="panel-body">
-          <div class="filter-row" id="matrixFilters">
-            <button type="button" class="filter-chip active" onclick="filterSegments('ALL', this)">전체 (8)</button>
-            <button type="button" class="filter-chip" onclick="filterSegments('HOT', this)">🔥 선호·수요 상승 (4)</button>
-            <button type="button" class="filter-chip" onclick="filterSegments('BUNDLE', this)">💎 번들·B2B 특화 (1)</button>
-            <button type="button" class="filter-chip" onclick="filterSegments('AVOID', this)">⚠️ 비선호·주의군 (3)</button>
-          </div>
-
-          <div id="segmentMatrixGrid" class="seg-grid"></div>
-
-          <!-- Inline SVG Live Keyword ROAS vs Ad Spend Mini-Chart -->
-          <div class="chart-box" style="background:#ffffff;">
-            <div style="font-size:12.5px;font-weight:900;color:#07225a;margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-              <span>📈 키워드 ROAS(%) vs 광고비(천원) 미니 차트</span>
-              <span id="roasChartMeta" style="color:#64748b;font-size:11px;">벤치마크 대기중 · 서버 연동 시 실데이터 반영</span>
+          <!-- TAB 1: 수요·키워드 -->
+          <div class="wb-pane active" id="pane-demand">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div class="filter-row" id="matrixFilters" style="margin-bottom:0;">
+                <button type="button" class="filter-chip active" onclick="filterSegments('ALL', this)">전체 (8)</button>
+                <button type="button" class="filter-chip" onclick="filterSegments('HOT', this)">🔥 선호·상승 (4)</button>
+                <button type="button" class="filter-chip" onclick="filterSegments('BUNDLE', this)">💎 번들·B2B (1)</button>
+                <button type="button" class="filter-chip" onclick="filterSegments('AVOID', this)">⚠️ 비선호·주의 (3)</button>
+              </div>
+              <span style="font-size:11px;font-weight:800;color:#1d4ed8;">카드 클릭 → 우측 AI 즉시 전략</span>
             </div>
-            <div id="liveRoasSvgWrap" style="width:100%;overflow-x:auto;"></div>
-          </div>
 
-          <!-- Horizontal Market Momentum Bar Chart -->
-          <div class="chart-box">
-            <div style="font-size:12.5px;font-weight:900;color:#07225a;margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-              <span>📊 국내 현장 구매 선호도 지수 (참고 추정치 · 실무 체감 기준)</span>
-              <span style="color:#64748b;font-size:11px;">녹색: 확장 집중 / 적색: 단품 경쟁 회피</span>
+            <div id="segmentMatrixGrid" class="seg-grid"></div>
+
+            <!-- Inline SVG Live Keyword ROAS vs Ad Spend Mini-Chart -->
+            <div class="chart-box" style="background:#ffffff;">
+              <div style="font-size:12.5px;font-weight:900;color:#07225a;margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <span>📈 키워드 ROAS(%) vs 광고비(천원) 미니 차트</span>
+                <span id="roasChartMeta" style="color:#64748b;font-size:11px;">벤치마크 대기중 · 서버 연동 시 실데이터 반영</span>
+              </div>
+              <div id="liveRoasSvgWrap" style="width:100%;overflow-x:auto;"></div>
             </div>
-            <div id="momentumBars"></div>
+
+            <!-- 낭비 광고비 & 효자 키워드 자동 진단 -->
+            <div class="wb-card" style="margin-bottom:12px;">
+              <div class="wb-card-head">
+                <span>🎯 효자 vs 낭비 키워드 자동 진단</span>
+                <span id="diagSourceBadge" style="font-size:11px;background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:999px;">참고 샘플</span>
+              </div>
+              <div class="wb-card-body">
+                <div id="diagSummaryLine" style="font-size:12px;font-weight:800;color:#334155;"></div>
+                <div class="diag-list" id="diagKeywordList"></div>
+                <button type="button" class="s3-action-btn" onclick="askWasteKeywordStrategy()">💬 낭비 키워드 입찰·제외어 개선안 묻기 →</button>
+              </div>
+            </div>
+
+            <!-- Horizontal Market Momentum Bar Chart -->
+            <div class="chart-box">
+              <div style="font-size:12.5px;font-weight:900;color:#07225a;margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <span>📊 국내 현장 구매 선호도 지수 (참고 추정치 · 실무 체감 기준)</span>
+                <span style="color:#64748b;font-size:11px;">녹색: 확장 집중 / 적색: 단품 경쟁 회피</span>
+              </div>
+              <div id="momentumBars"></div>
+            </div>
+
+            <!-- Live Kim Daeri / ERP Sync Snapshot -->
+            <div id="erpLiveSnapshot" class="erp-snap">
+              ⏳ 스토어AI 김대리·ERP 실운영 상품/키워드 데이터 확인 중...
+            </div>
           </div>
 
-          <!-- Live Kim Daeri / ERP Sync Snapshot -->
-          <div id="erpLiveSnapshot" class="erp-snap">
-            ⏳ 스토어AI 김대리·ERP 실운영 상품/키워드 데이터 확인 중...
+          <!-- TAB 2: 시즌·번들·목표 -->
+          <div class="wb-pane" id="pane-season">
+            <div class="wb-stack">
+              <!-- ① 시즌·업종 수요 캘린더 -->
+              <div class="wb-card">
+                <div class="wb-card-head">
+                  <span>📅 1~12월 시즌·업종 수요 캘린더</span>
+                  <span id="seasonNowBadge" style="font-size:11px;background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:999px;">현재 월 자동감지</span>
+                </div>
+                <div class="wb-card-body">
+                  <div class="month-pills" id="seasonMonthPills"></div>
+                  <div class="season-box" id="seasonDetailBox"></div>
+                  <button type="button" class="s3-action-btn" onclick="askSeasonStrategy()">💬 선택한 월 시즌 공략 전략 AI에게 묻기 →</button>
+                </div>
+              </div>
+
+              <!-- ② 본체 vs 번들 객단가·마진 시뮬레이터 -->
+              <div class="wb-card">
+                <div class="wb-card-head">
+                  <span>🧮 본체 vs 번들 마진 시뮬레이터</span>
+                  <span style="font-size:11px;color:#059669;">실시간 수익 계산</span>
+                </div>
+                <div class="wb-card-body">
+                  <div class="sim-row">
+                    <div class="sim-field">
+                      <label>프리셋 모델</label>
+                      <select id="simPreset" onchange="applyBundlePreset()">
+                        <option value="PCW-5000">PCW-5000 (판매 295만)</option>
+                        <option value="PCW-3000LI">PCW-3000LI (판매 265만)</option>
+                        <option value="DU-250">DU-250 (판매 58만)</option>
+                        <option value="VF-150">VF-150 (판매 320만)</option>
+                      </select>
+                    </div>
+                    <div class="sim-field">
+                      <label>월 예상 판매량 (건)</label>
+                      <input id="simQty" type="number" min="1" max="500" value="8" oninput="calcBundleSim()" />
+                    </div>
+                  </div>
+                  <div class="sim-row">
+                    <div class="sim-field">
+                      <label>본체 판매가 (만 원)</label>
+                      <input id="simPrice" type="number" min="1" value="295" oninput="calcBundleSim()" />
+                    </div>
+                    <div class="sim-field">
+                      <label>본체 매입원가 (만 원)</label>
+                      <input id="simCost" type="number" min="1" value="225" oninput="calcBundleSim()" />
+                    </div>
+                  </div>
+                  <div class="sim-addons">
+                    <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="스윙도르래" data-sell="18" data-cost="10" checked onchange="calcBundleSim()" /> 스윙도르래 (+18만)</label>
+                    <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="전용 저신율로프" data-sell="24" data-cost="13" checked onchange="calcBundleSim()" /> 전용 로프 (+24만)</label>
+                    <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="슬링·카라비너" data-sell="9" data-cost="4" onchange="calcBundleSim()" /> 슬링·샤클 (+9만)</label>
+                    <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="무선 리모컨" data-sell="16" data-cost="8" onchange="calcBundleSim()" /> 무선 리모컨 (+16만)</label>
+                  </div>
+                  <div class="sim-result" id="simResultBox"></div>
+                  <button type="button" class="s3-action-btn" onclick="askBundleSimStrategy()">💬 이 번들 구성 판매전략·옵션 카피 짜기 →</button>
+                </div>
+              </div>
+
+              <!-- ③ 월 목표 순이익 역산 시뮬레이터 -->
+              <div class="wb-card">
+                <div class="wb-card-head">
+                  <span>🎯 월 목표 순이익 역산 시뮬레이터</span>
+                  <span id="goalRoasBadge" style="font-size:11px;background:#ecfdf5;color:#065f46;padding:2px 7px;border-radius:999px;">목표 → 판매량·광고비 역산</span>
+                </div>
+                <div class="wb-card-body">
+                  <div class="sim-row" style="grid-template-columns:repeat(3,1fr);">
+                    <div class="sim-field">
+                      <label>월 목표 순이익 (만 원)</label>
+                      <input id="goalTargetProfit" type="number" min="100" step="100" value="1500" oninput="calcGoalReverseSim()" />
+                    </div>
+                    <div class="sim-field">
+                      <label>평균 광고 ROAS (%)</label>
+                      <input id="goalAvgRoas" type="number" min="200" step="50" value="950" oninput="calcGoalReverseSim()" />
+                    </div>
+                    <div class="sim-field">
+                      <label>번들 전환율 (%)</label>
+                      <input id="goalBundleRate" type="number" min="0" max="100" step="5" value="55" oninput="calcGoalReverseSim()" />
+                    </div>
+                  </div>
+                  <div class="tool-out-box" id="goalSimResultBox"></div>
+                  <button type="button" class="s3-action-btn" onclick="askGoalReverseStrategy()">💬 이 목표 달성을 위한 주간 실행·광고 예산안 짜기 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: 영업·역공 도구 -->
+          <div class="wb-pane" id="pane-sales">
+            <div class="wb-stack">
+              <!-- ① 저가 직구품 vs 오라테크 정품 역공 논리 카드 생성기 -->
+              <div class="wb-card">
+                <div class="wb-card-head">
+                  <span>⚔️ 저가 직구품 vs 오라테크 정품 역공 논리 카드</span>
+                  <span style="font-size:11px;color:#dc2626;">전화·카톡·상세페이지 즉시 활용</span>
+                </div>
+                <div class="wb-card-body">
+                  <div class="sim-row" style="grid-template-columns:1fr 1fr;">
+                    <div class="sim-field">
+                      <label>비교 대상 저가품 유형</label>
+                      <select id="counterCompType" onchange="renderCounterLogicCard()">
+                        <option value="cheap_engine">저가 중국산 2행정/모방 엔진윈치</option>
+                        <option value="cheap_220v">초저가 무인증 220V 미니 호이스트</option>
+                        <option value="cheap_12v">과장 스펙 직구 12V/24V 차량윈치</option>
+                        <option value="cheap_battery">무명 저가 배터리/전동 견인기</option>
+                      </select>
+                    </div>
+                    <div class="sim-field">
+                      <label>고객 핵심 반론 (클레임)</label>
+                      <select id="counterObjection" onchange="renderCounterLogicCard()">
+                        <option value="price">"타사/직구 제품보다 가격이 2배 비싸네요"</option>
+                        <option value="spec">"표기 톤수는 저가 제품이 더 큰데요?"</option>
+                        <option value="as">"고장 나면 새로 사면 되지 않나요?"</option>
+                        <option value="b2b">"공무팀·관공서 품의 올릴 근거가 필요해요"</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="counterCardOutput" class="tool-out-box"></div>
+                  <div class="tool-btn-row">
+                    <button type="button" class="s3-action-btn copy" onclick="copyCounterScript()">📋 상담·카톡용 반박 멘트 복사</button>
+                    <button type="button" class="s3-action-btn" onclick="askCounterStrategy()">💬 AI 상세 비교표·통이미지 문구 생성 →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ④ 업종·현장 조건별 최적 모델 추천 조합기 -->
+              <div class="wb-card">
+                <div class="wb-card-head">
+                  <span>🧭 업종·현장 조건별 최적 모델 &amp; 번들 추천 조합기</span>
+                  <span style="font-size:11px;color:#1d4ed8;">인양 안전(liftSafe) 자동 검증</span>
+                </div>
+                <div class="wb-card-body">
+                  <div class="sim-row">
+                    <div class="sim-field">
+                      <label>현장 업종</label>
+                      <select id="fieldIndustry" onchange="renderFieldMatcher()">
+                        <option value="forest">산림·벌목·조경 (원목 견인)</option>
+                        <option value="power">전력·통신 케이블 포설</option>
+                        <option value="tunnel">지하 공동구·터널·실내 무매연</option>
+                        <option value="build">건설·비계·인테리어 자재양중</option>
+                        <option value="truck">특장차·셀프로더·농기계 구난</option>
+                        <option value="factory">공장·창고·설비 보수</option>
+                      </select>
+                    </div>
+                    <div class="sim-field">
+                      <label>현장 전원 조건</label>
+                      <select id="fieldPower" onchange="renderFieldMatcher()">
+                        <option value="none_battery">무전원 (무매연·배터리 선호)</option>
+                        <option value="none_engine">무전원 (장시간 야외·엔진)</option>
+                        <option value="ac220">일반 단상 220V 콘센트</option>
+                        <option value="ac380">공장 삼상 380V 동력선</option>
+                        <option value="dc12">차량 12V / 24V 배터리</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="sim-row">
+                    <div class="sim-field">
+                      <label>작업 방향 (안전 필수 체크)</label>
+                      <select id="fieldDirection" onchange="renderFieldMatcher()">
+                        <option value="pull">수평·경사 견인 (끌기)</option>
+                        <option value="lift">수직 인양 (위아래 들어올리기 ⚠️)</option>
+                      </select>
+                    </div>
+                    <div class="sim-field">
+                      <label>목표 하중</label>
+                      <select id="fieldLoad" onchange="renderFieldMatcher()">
+                        <option value="light">300kg 이하 (경량 자재)</option>
+                        <option value="mid" selected>500kg ~ 1톤 (표준 현장)</option>
+                        <option value="heavy">1톤 ~ 2톤 (배력·고하중)</option>
+                        <option value="xheavy">2톤 이상 (특수·구난·설비)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="fieldMatchOutput" class="tool-out-box"></div>
+                  <div class="tool-btn-row">
+                    <button type="button" class="s3-action-btn copy" onclick="copyFieldRecommend()">📋 현장 추천 견적안 복사</button>
+                    <button type="button" class="s3-action-btn" onclick="askFieldMatcherStrategy()">💬 이 현장 조건 맞춤 제안서·멘트 짜기 →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: 실행 전략 핀 고정 & 성과 추적 보드 -->
+          <div class="wb-pane" id="pane-pins">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div class="filter-row" id="pinFilters" style="margin-bottom:0;">
+                <button type="button" class="filter-chip active" onclick="filterPins('ALL', this)">전체</button>
+                <button type="button" class="filter-chip" onclick="filterPins('TODO', this)">⏳ 대기</button>
+                <button type="button" class="filter-chip" onclick="filterPins('DOING', this)">🔥 실행중</button>
+                <button type="button" class="filter-chip" onclick="filterPins('DONE', this)">✅ 완료</button>
+              </div>
+              <button type="button" class="filter-chip" onclick="exportPinnedStrategies()">📤 실행보드 내보내기</button>
+            </div>
+            <div id="pinnedStrategyList" class="wb-stack"></div>
           </div>
         </div>
       </div>
@@ -823,97 +1250,28 @@
 
         <div class="chat-composer">
           <div class="composer-top">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="model-combo-wrap">
               <span style="font-size:11.5px;font-weight:800;color:#475569;">집중 분석 모델:</span>
-              <select id="focusModelSelect" class="composer-select">
-                <option value="">전체 윈치·호이스트 시장</option>
-                <option value="PCW-3000LI">PCW-3000LI (82V 무선 배터리)</option>
-                <option value="PCW-5000">PCW-5000 (혼다 4행정 엔진 1톤)</option>
-                <option value="PCW-4000">PCW-4000 (원심클러치 산악용)</option>
-                <option value="DU-250">DU-250 (220V 소형 자재양중기)</option>
-                <option value="CP-500">CP-500 (단상/삼상 500kg 전동윈치)</option>
-                <option value="VF-150">VF-150 (도크마 자동정렬 산림윈치)</option>
-                <option value="DV-9000">DV-9000 (12V/24V 특장차 구난윈치)</option>
-              </select>
+              <input id="focusModelInput" list="focusModelDatalist" class="model-combo-input" placeholder="전체 시장 (모델명·키워드 검색 예: PCW-5000)" oninput="onFocusModelChange()" onchange="onFocusModelChange()" />
+              <datalist id="focusModelDatalist">
+                <option value="PCW-3000LI">PCW-3000LI — 82V 무선 배터리 캡스턴</option>
+                <option value="PCW-5000">PCW-5000 — 혼다 4행정 엔진 1톤</option>
+                <option value="PCW-4000">PCW-4000 — 원심클러치 산악용</option>
+                <option value="APW-6000">APW-6000 — 36V STIHL 배터리 캡스턴</option>
+                <option value="DU-250">DU-250 — 220V 소형 자재양중기</option>
+                <option value="CP-500">CP-500 — 단상/삼상 500kg 전동윈치</option>
+                <option value="VF-150">VF-150 — 도크마 자동정렬 산림윈치</option>
+                <option value="DV-9000">DV-9000 — 12V/24V 특장차 구난윈치</option>
+              </datalist>
+              <button type="button" class="filter-chip" style="padding:4px 8px;font-size:11px;" onclick="setFocusModelCode('')">초기화</button>
             </div>
             <span id="thinkingLabel" style="font-size:11.5px;font-weight:800;color:#1d4ed8;display:none;">⏳ Gemini 4 Carbon 전략 분석 중...</span>
           </div>
+          <div id="focusModelSpecPill" class="model-spec-pill"></div>
           <div class="composer-row">
             <textarea id="strategyInput" rows="2" placeholder="예: 요즘 산림 현장에서 PCW-5000이랑 도크마 VF-150 중 뭐가 더 잘 먹히는지, 비수기 대비 어떻게 세트를 짜야 할지 전략 세워줘" onkeydown="handleStrategyKey(event)"></textarea>
             <button type="button" id="btnSendStrategy" class="btn btn-primary" onclick="submitStrategyChat()">🚀 전략 물어보기</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stage 3: 3-Module Actionable Revenue & Strategy Workbench -->
-    <section class="s3-grid">
-      <!-- ① 시즌·업종 수요 캘린더 -->
-      <div class="s3-card">
-        <div class="s3-head">
-          <span>📅 1~12월 시즌·업종 수요 캘린더</span>
-          <span id="seasonNowBadge" style="font-size:11px;background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:999px;">현재 월 자동감지</span>
-        </div>
-        <div class="s3-body">
-          <div class="month-pills" id="seasonMonthPills"></div>
-          <div class="season-box" id="seasonDetailBox"></div>
-          <button type="button" class="s3-action-btn" onclick="askSeasonStrategy()">💬 선택한 월 시즌 공략 전략 AI에게 묻기 →</button>
-        </div>
-      </div>
-
-      <!-- ② 본체 vs 번들 객단가·마진 시뮬레이터 -->
-      <div class="s3-card">
-        <div class="s3-head">
-          <span>🧮 본체 vs 번들 마진 시뮬레이터</span>
-          <span style="font-size:11px;color:#059669;">실시간 수익 계산</span>
-        </div>
-        <div class="s3-body">
-          <div class="sim-row">
-            <div class="sim-field">
-              <label>프리셋 모델</label>
-              <select id="simPreset" onchange="applyBundlePreset()">
-                <option value="PCW-5000">PCW-5000 (판매 295만)</option>
-                <option value="PCW-3000LI">PCW-3000LI (판매 265만)</option>
-                <option value="DU-250">DU-250 (판매 58만)</option>
-                <option value="VF-150">VF-150 (판매 320만)</option>
-              </select>
-            </div>
-            <div class="sim-field">
-              <label>월 예상 판매량 (건)</label>
-              <input id="simQty" type="number" min="1" max="500" value="8" oninput="calcBundleSim()" />
-            </div>
-          </div>
-          <div class="sim-row">
-            <div class="sim-field">
-              <label>본체 판매가 (만 원)</label>
-              <input id="simPrice" type="number" min="1" value="295" oninput="calcBundleSim()" />
-            </div>
-            <div class="sim-field">
-              <label>본체 매입원가 (만 원)</label>
-              <input id="simCost" type="number" min="1" value="225" oninput="calcBundleSim()" />
-            </div>
-          </div>
-          <div class="sim-addons">
-            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="스윙도르래" data-sell="18" data-cost="10" checked onchange="calcBundleSim()" /> 스윙도르래 (+18만)</label>
-            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="전용 저신율로프" data-sell="24" data-cost="13" checked onchange="calcBundleSim()" /> 전용 로프 (+24만)</label>
-            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="슬링·카라비너" data-sell="9" data-cost="4" onchange="calcBundleSim()" /> 슬링·샤클 (+9만)</label>
-            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="무선 리모컨" data-sell="16" data-cost="8" onchange="calcBundleSim()" /> 무선 리모컨 (+16만)</label>
-          </div>
-          <div class="sim-result" id="simResultBox"></div>
-          <button type="button" class="s3-action-btn" onclick="askBundleSimStrategy()">💬 이 번들 구성 판매전략·옵션 카피 짜기 →</button>
-        </div>
-      </div>
-
-      <!-- ③ 낭비 광고비 & 효자 키워드 자동 진단 -->
-      <div class="s3-card">
-        <div class="s3-head">
-          <span>🎯 효자 vs 낭비 키워드 자동 진단</span>
-          <span id="diagSourceBadge" style="font-size:11px;background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:999px;">벤치마크</span>
-        </div>
-        <div class="s3-body">
-          <div id="diagSummaryLine" style="font-size:12px;font-weight:800;color:#334155;"></div>
-          <div class="diag-list" id="diagKeywordList"></div>
-          <button type="button" class="s3-action-btn" onclick="askWasteKeywordStrategy()">💬 낭비 키워드 입찰·제외어 개선안 묻기 →</button>
         </div>
       </div>
     </section>
@@ -994,8 +1352,65 @@
     });
 
     let ORA_CATALOG_FULL_LIST = [];
+    let ORA_MODEL_INDEX = new Map();
+    let LIVE_DB_CACHE = { products: [], keywords: [], approvals: [], inquiries: [], isLive: false };
     let LAST_DIAG_KEYWORDS = [];
     let SELECTED_SEASON_MONTH = new Date().getMonth() + 1;
+    const PINS_STORAGE_KEY = 'ora_strategy_pins_v1';
+    let PINNED_STRATEGIES = [];
+    let ACTIVE_PIN_FILTER = 'ALL';
+
+    window.switchWbTab = function(tabName) {
+      document.querySelectorAll('#wbTabsBar .wb-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.wb-pane').forEach(p => {
+        p.classList.toggle('active', p.id === 'pane-' + tabName);
+      });
+    };
+
+    function getFocusModelCode() {
+      const raw = (document.getElementById('focusModelInput')?.value || '').trim();
+      if (!raw) return '';
+      return raw.split('—')[0].split('(')[0].trim();
+    }
+    window.setFocusModelCode = function(code) {
+      const inp = document.getElementById('focusModelInput');
+      if (inp) inp.value = code || '';
+      onFocusModelChange();
+    };
+    window.onFocusModelChange = function() {
+      const code = getFocusModelCode();
+      const pill = document.getElementById('focusModelSpecPill');
+      if (!pill) return;
+      if (!code) {
+        pill.classList.remove('on');
+        pill.innerHTML = '';
+        return;
+      }
+      const norm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const tk = norm(code);
+      const item = ORA_MODEL_INDEX.get(tk);
+      const dbProd = (LIVE_DB_CACHE.products || []).find(p => norm(p.modelCode || p.id).includes(tk) || tk.includes(norm(p.modelCode || p.id)));
+      if (item || dbProd) {
+        const parts = [];
+        if (item) {
+          parts.push(`<b>${escapeHtml(code)}</b> (${escapeHtml(item.subCat || item.cat || '오라테크')})`);
+          if (item.cap && !/제원표/.test(item.cap)) parts.push(`하중: ${escapeHtml(item.cap)}`);
+          parts.push(item.liftSafe ? '🟢 수직 인양 가능' : '🟠 수평 견인 전용');
+        } else {
+          parts.push(`<b>${escapeHtml(code)}</b>`);
+        }
+        if (dbProd) {
+          parts.push(`📦 실재고 ${dbProd.stock ?? '-'}대`);
+        }
+        pill.innerHTML = parts.join(' · ');
+        pill.classList.add('on');
+      } else {
+        pill.innerHTML = `🔎 선택 모델: <b>${escapeHtml(code)}</b> (자유 입력 모델 기준으로 AI 분석)`;
+        pill.classList.add('on');
+      }
+    };
 
     function getStoredAdminPin() {
       return (localStorage.getItem('ora_admin_pin') || '').trim();
@@ -1042,6 +1457,26 @@
       ].filter(Boolean).join(' | ');
     }
 
+    function extractSubModelCodes(item) {
+      const found = [];
+      if (!Array.isArray(item.specTables)) return found;
+      const codeRe = /^[A-Z]{1,6}[-_]?\d{2,5}[A-Z0-9\-]*$/i;
+      item.specTables.forEach(tbl => {
+        if (!Array.isArray(tbl) || !tbl.length) return;
+        const header = Array.isArray(tbl[0]) ? tbl[0] : [];
+        header.slice(1).forEach(cell => {
+          const c = String(cell || '').trim();
+          if (c.length >= 3 && c.length <= 20 && codeRe.test(c)) found.push(c.toUpperCase());
+        });
+        tbl.slice(1, 25).forEach(row => {
+          if (!Array.isArray(row) || !row.length) return;
+          const c = String(row[0] || '').trim();
+          if (c.length >= 3 && c.length <= 20 && codeRe.test(c)) found.push(c.toUpperCase());
+        });
+      });
+      return found;
+    }
+
     async function loadCatalogFull377() {
       try {
         const res = await fetch(`${API_BASE}/ora_catalog_full.json`, { cache: 'no-store' });
@@ -1049,30 +1484,38 @@
         const list = await res.json();
         if (!Array.isArray(list) || !list.length) return;
         ORA_CATALOG_FULL_LIST = list;
-        const sel = document.getElementById('focusModelSelect');
-        if (!sel) return;
-        const existing = new Set(Array.from(sel.options).map(o => o.value));
-        const byCat = new Map();
+        const dl = document.getElementById('focusModelDatalist');
+        if (!dl) return;
+        const norm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const existing = new Set(Array.from(dl.options).map(o => norm(o.value)));
+        let totalIndexed = existing.size;
+
+        const addOption = (code, label, item) => {
+          const k = norm(code);
+          if (!k) return;
+          if (!ORA_MODEL_INDEX.has(k)) ORA_MODEL_INDEX.set(k, item);
+          if (existing.has(k)) return;
+          existing.add(k);
+          totalIndexed += 1;
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.label = label;
+          dl.appendChild(opt);
+        };
+
         list.forEach(item => {
           const code = String(item.code || item.id || '').trim();
-          if (!code || existing.has(code)) return;
-          existing.add(code);
-          const cat = item.subCat || item.cat || '기타 카탈로그';
-          if (!byCat.has(cat)) byCat.set(cat, []);
-          byCat.get(cat).push(item);
-        });
-        byCat.forEach((items, catName) => {
-          const grp = document.createElement('optgroup');
-          grp.label = `📦 ${catName} (${items.length}종)`;
-          items.forEach(it => {
-            const opt = document.createElement('option');
-            opt.value = String(it.code || it.id).trim();
-            const capTxt = it.cap && !/제원표/.test(it.cap) ? ` · ${it.cap}` : '';
-            opt.textContent = `${opt.value} — ${String(it.name || '').slice(0, 22)}${capTxt}`;
-            grp.appendChild(opt);
+          const capTxt = item.cap && !/제원표/.test(item.cap) ? ` · ${item.cap}` : '';
+          const baseLabel = `${item.name || code} (${item.subCat || item.cat || '카탈로그'}${capTxt})`;
+          if (code) addOption(code, baseLabel, item);
+          extractSubModelCodes(item).forEach(subCode => {
+            addOption(subCode, `${subCode} — ${item.name || ''} (${item.subCat || item.cat || ''})`, item);
           });
-          sel.appendChild(grp);
         });
+
+        const chip = document.getElementById('catalogCountChip');
+        if (chip) chip.textContent = `💎 실데이터 · ${totalIndexed}종 모델 카탈로그 연동`;
+        onFocusModelChange();
       } catch (_) {}
     }
 
@@ -1226,6 +1669,34 @@
       throw new Error('JSON parse failed');
     }
 
+    const SEG_MATCH_MAP = {
+      'seg-battery': ['3000LI', 'APW', '배터리', '무선'],
+      'seg-honda': ['5000', '4000', '엔진', '혼다', '캡스턴'],
+      'seg-du250': ['DU', '250', 'CP-500', '220V', '양중'],
+      'seg-bundle': ['도르래', '로프', '세트', '번들', 'PCA'],
+      'seg-special': ['DV', '9000', '12V', '24V', '특장', '구난'],
+      'seg-cheap': ['저가', '미니', '중고'],
+      'seg-heavy': ['와이어', '드럼', '철'],
+      'seg-single380': ['380V', '단품', '삼상', 'CP']
+    };
+
+    function getSegmentLiveHtml(segId) {
+      if (!LIVE_DB_CACHE.isLive) {
+        return `<div class="seg-live-strip"><span>📡 PIN 연동 시 실시간 ROAS·재고 표시</span></div>`;
+      }
+      const terms = SEG_MATCH_MAP[segId] || [];
+      const matchText = (txt) => terms.some(t => String(txt || '').toUpperCase().includes(t.toUpperCase()));
+      const kws = (LIVE_DB_CACHE.keywords || []).filter(k => matchText(k.keyword));
+      const prods = (LIVE_DB_CACHE.products || []).filter(p => matchText(`${p.modelCode || ''} ${p.name || ''}`));
+      const bestKw = kws.slice().sort((a, b) => Number(b.roas || 0) - Number(a.roas || 0))[0];
+      const stockSum = prods.reduce((s, p) => s + Number(p.stock || 0), 0);
+      const parts = [];
+      if (bestKw) parts.push(`ROAS ${bestKw.roas}% (${escapeHtml(bestKw.keyword)})`);
+      if (prods.length) parts.push(`연동 ${prods.length}종·재고 ${stockSum}대`);
+      if (!parts.length) return `<div class="seg-live-strip live"><span>🟢 실서버 연결됨 · 관련 키워드 집계 대기</span></div>`;
+      return `<div class="seg-live-strip live"><span>🟢 ${parts.join(' · ')}</span></div>`;
+    }
+
     function renderMatrix() {
       const grid = document.getElementById('segmentMatrixGrid');
       const rows = MARKET_SEGMENTS.filter(s => activeFilter === 'ALL' || s.tag === activeFilter);
@@ -1242,6 +1713,7 @@
               </div>
               <div class="seg-name" style="margin-top:6px;">${s.name}</div>
               <div class="seg-why" style="margin-top:5px;">${s.why}</div>
+              ${getSegmentLiveHtml(s.id)}
             </div>
             <div class="seg-foot">
               <span>${s.footerHint}</span>
@@ -1344,16 +1816,7 @@
       renderMatrix();
       const seg = MARKET_SEGMENTS.find(x => x.id === id);
       if (!seg) return;
-      const sel = document.getElementById('focusModelSelect');
-      if (sel) {
-        if (!Array.from(sel.options).some(o => o.value === seg.code)) {
-          const opt = document.createElement('option');
-          opt.value = seg.code;
-          opt.textContent = seg.code;
-          sel.appendChild(opt);
-        }
-        sel.value = seg.code;
-      }
+      setFocusModelCode(seg.code);
       const ask = seg.tag === 'AVOID'
         ? `[${seg.name}] 제품군은 왜 요즘 시장에서 외면받는지 진단하고, 우리가 재고·마진 손해 보지 않고 고마진 대안 상품이나 패키지로 고객을 전환시키는 실전 영업·상세페이지 전략을 짜줘.`
         : `[${seg.name}] 수요가 올라가는 지금 시점에 경쟁사보다 더 비싸고 많이 팔기 위한 번들 구성, 핵심 타겟, 스마트스토어 키워드·통이미지 소구 전략을 구체적으로 짜줘.`;
@@ -1434,12 +1897,17 @@
         </div>` : ''}
         ${kws ? `<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;"><strong style="font-size:11.5px;color:#334155;">추천 키워드:</strong> ${kws}</div>` : ''}
         <div class="ai-bridges">
-          <a href="${studioUrl}" target="_blank" class="bridge-btn">🎨 스튜디오로 바로 제작 (${escapeHtml(recCode)}) →</a>
-          <a href="${notesUrl}" target="_blank" class="bridge-btn notes">📝 노션+ 할일로 보내기 →</a>
-          <a href="${kimUrl}" target="_blank" class="bridge-btn">📊 스토어AI 김대리 →</a>
-          <a href="${sourcingUrl}" target="_blank" class="bridge-btn">🌏 1688 소싱랩 →</a>
+          <button type="button" class="bridge-btn pin" data-pin-btn="1">📌 실행 보드에 핀 고정</button>
+          <a href="${studioUrl}" target="_blank" class="bridge-btn">🎨 스튜디오 제작 (${escapeHtml(recCode)}) →</a>
+          <a href="${notesUrl}" target="_blank" class="bridge-btn notes">📝 노션+ 할일 →</a>
+          <a href="${kimUrl}" target="_blank" class="bridge-btn">📊 김대리 →</a>
+          <a href="${sourcingUrl}" target="_blank" class="bridge-btn">🌏 소싱랩 →</a>
         </div>
       `;
+      const pinBtn = div.querySelector('[data-pin-btn="1"]');
+      if (pinBtn) {
+        pinBtn.addEventListener('click', () => pinStrategyFromAi(data));
+      }
       stream.appendChild(div);
       stream.scrollTop = stream.scrollHeight;
     }
@@ -1461,7 +1929,7 @@
       const q = (inp.value || '').trim();
       if (!q) return;
 
-      const selectedCode = document.getElementById('focusModelSelect')?.value || '';
+      const selectedCode = getFocusModelCode();
       const think = document.getElementById('thinkingLabel');
       const btn = document.getElementById('btnSendStrategy');
       inp.value = '';
@@ -1624,17 +2092,19 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
     };
 
     function populateFocusModelsFromDb(products) {
-      const sel = document.getElementById('focusModelSelect');
-      if (!sel || !Array.isArray(products) || !products.length) return;
-      const existing = new Set(Array.from(sel.options).map(o => o.value));
+      const dl = document.getElementById('focusModelDatalist');
+      if (!dl || !Array.isArray(products) || !products.length) return;
+      const norm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const existing = new Set(Array.from(dl.options).map(o => norm(o.value)));
       products.forEach(p => {
         const code = String(p.modelCode || p.id || '').replace(/^ORA-/, '').trim();
-        if (!code || existing.has(code)) return;
-        existing.add(code);
+        const k = norm(code);
+        if (!k || existing.has(k)) return;
+        existing.add(k);
         const opt = document.createElement('option');
         opt.value = code;
-        opt.textContent = `${code} — ${String(p.name || '').slice(0, 24)} (재고 ${p.stock ?? '-'})`;
-        sel.appendChild(opt);
+        opt.label = `${code} — ${String(p.name || '').slice(0, 24)} (실재고 ${p.stock ?? '-'})`;
+        dl.appendChild(opt);
       });
     }
 
@@ -1698,6 +2168,16 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
           const el = document.getElementById(tid);
           if (el) { el.textContent = 'LIVE 실측'; el.style.background = '#d1fae5'; el.style.color = '#065f46'; }
         });
+        LIVE_DB_CACHE = { products, keywords, approvals, inquiries, isLive: true };
+        if (avgRoas > 0) {
+          const roasInp = document.getElementById('goalAvgRoas');
+          if (roasInp) roasInp.value = avgRoas;
+          const rb = document.getElementById('goalRoasBadge');
+          if (rb) rb.textContent = `🟢 LIVE 실측 ROAS ${avgRoas}% 자동반영`;
+          calcGoalReverseSim();
+        }
+        renderMatrix();
+        onFocusModelChange();
         populateFocusModelsFromDb(products);
         renderKeywordRoasSvg(keywords, true);
         renderWasteKeywordDiag(keywords, true);
@@ -1905,11 +2385,351 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
       sendQuickQuestion(`현재 저효율 키워드 [${badTxt}]의 낭비 광고비를 줄이고(제외어·입찰 하향), 효자 키워드 [${goodTxt}] 중심으로 예산을 재배치하는 실전 네이버 검색광고 액션 플랜을 짜줘.`);
     };
 
+    // ==================== v2.0: 오늘의 3분 브리핑 · 목표 역산 · 역공 논리 · 현장 조합기 · 실행 핀 보드 ====================
+    window.runTodayBriefing = function() {
+      const m = new Date().getMonth() + 1;
+      const sd = SEASON_DATA[m] || SEASON_DATA[1];
+      const activePins = PINNED_STRATEGIES.filter(p => p.status !== 'DONE').slice(0, 3).map(p => p.title).join(', ');
+      const liveSummary = LIVE_DB_CACHE.isLive
+        ? `실시간 DB 연동 중 (주력 ${LIVE_DB_CACHE.products.length}종, 키워드 ${LIVE_DB_CACHE.keywords.length}개, 대기결재 ${LIVE_DB_CACHE.approvals.filter(a=>a.status==='PENDING').length}건)`
+        : '독립 웹 모드(표준 벤치마크 기준)';
+      const prompt = `[오늘의 3분 대표님 브리핑 요청] 현재 ${m}월 시즌(${sd.title}) 기준, ${liveSummary}${activePins ? `, 진행중 실행전략(${activePins})` : ''}. 오늘 당장 집중해야 할 ① 주력 모델·번들 1순위, ② 광고·키워드 즉각 조정안, ③ B2B·관공서 전화/견적 공략 포인트를 3분 안에 읽을 수 있게 핵심만 압축해서 브리핑해줘.`;
+      sendQuickQuestion(prompt);
+    };
+
+    window.calcGoalReverseSim = function() {
+      const target = Math.max(100, Number(document.getElementById('goalTargetProfit')?.value || 1500));
+      const roas = Math.max(200, Number(document.getElementById('goalAvgRoas')?.value || 950));
+      const bundleRate = Math.min(100, Math.max(0, Number(document.getElementById('goalBundleRate')?.value || 55))) / 100;
+
+      // Blended realistic unit economics: High-ticket capstan/engine (avg sell 280만, margin 70만 + bundle extra 19만*bundleRate)
+      // Mid-ticket 220V/electric (avg sell 65만, margin 20만 + bundle extra 8만*bundleRate)
+      const highUnitProfit = 70 + 19 * bundleRate;
+      const midUnitProfit = 20 + 8 * bundleRate;
+      // 70% profit from high-ticket, 30% from mid-ticket
+      const highQty = Math.max(1, Math.ceil((target * 0.7) / highUnitProfit));
+      const midQty = Math.max(1, Math.ceil((target * 0.3) / midUnitProfit));
+      const estRevenue = Math.round(highQty * (280 + 42 * bundleRate) + midQty * (65 + 16 * bundleRate));
+      const reqAdSpend = Math.round(estRevenue / (roas / 100));
+      const estInquiries = Math.ceil((highQty + midQty) * 3.2);
+      const estClicks = Math.round((reqAdSpend * 10000) / 850);
+
+      const box = document.getElementById('goalSimResultBox');
+      if (box) {
+        box.innerHTML = `
+          <div style="font-weight:900;color:#07225a;margin-bottom:6px;">월 순이익 <span style="color:#059669;">${target.toLocaleString()}만 원</span> 달성 추천 판매 믹스</div>
+          <div class="tool-out-grid">
+            <div class="tool-pt"><strong>📦 추천 월 판매량</strong>고단가 엔진·배터리 <b>${highQty}대</b> + 220V 양중·전동 <b>${midQty}대</b> (번들 전환 ${Math.round(bundleRate*100)}%)</div>
+            <div class="tool-pt"><strong>💰 예상 총매출 / 필요 광고비</strong>예상 매출 <b>${estRevenue.toLocaleString()}만 원</b> · 필요 광고비 <b>약 ${reqAdSpend.toLocaleString()}만 원</b> (ROAS ${roas}%)</div>
+            <div class="tool-pt"><strong>📞 필요 유효 문의/클릭</strong>월 유효 상담 <b>약 ${estInquiries}건</b> (주 ${Math.ceil(estInquiries/4)}건) · 예상 클릭 <b>${estClicks.toLocaleString()}회</b></div>
+            <div class="tool-pt"><strong>💡 번들 레버리지 효과</strong>번들 전환율을 +15%p 높이면 동일 순익 달성에 필요한 광고비를 약 <b>${Math.round(reqAdSpend * 0.12).toLocaleString()}만 원</b> 절감 가능</div>
+          </div>
+        `;
+      }
+    };
+    window.askGoalReverseStrategy = function() {
+      const target = document.getElementById('goalTargetProfit')?.value || 1500;
+      const roas = document.getElementById('goalAvgRoas')?.value || 950;
+      const rate = document.getElementById('goalBundleRate')?.value || 55;
+      sendQuickQuestion(`월 순이익 ${target}만 원 목표(평균 ROAS ${roas}%, 번들 전환율 ${rate}%)를 달성하기 위해 고단가 캡스턴(PCW-5000/PCW-3000LI)과 220V 양중기(DU-250)의 주간 광고 예산 배분, 스마트스토어 번들 구성, B2B 전화 영업 목표를 구체적으로 짜줘.`);
+    };
+
+    const COUNTER_LOGIC_DB = {
+      cheap_engine: {
+        label: '저가 중국산 2행정/모방 엔진윈치',
+        recModel: 'PCW-5000 (혼다 4행정 정품)',
+        points: [
+          ['1. 실측 정격 & 혼합유 리스크', '저가 2행정은 오일 비율 실수 시 즉시 소착(엔진 고착)되며 표기 견인력의 60%도 못 버팁니다. PCW-5000은 혼다 GXH50 순수 무연휘발유 4행정으로 시동성과 연속 작업 내구성이 완전히 다릅니다.'],
+          ['2. 캡스턴 무제한 견인력', '일반 드럼식은 와이어가 감길수록 힘이 급감하지만, 포터블윈치 정품 캡스턴은 100m·300m 장거리에서도 첫 구간과 끝 구간 견인력 감쇠가 0%입니다.'],
+          ['3. 을지로 직영 정비 & 순정부품', '현장에서 시동 불량·클러치 마모 시 직구품은 부품이 없어 통째로 폐기해야 합니다. 오라테크는 을지로 직영 정비실과 상시 순정부품 재고로 당일 점검·출고가 가능합니다.'],
+          ['4. 총소유비용(TCO) 역전', '공사 중 장비 고장으로 작업자 3명이 반나절만 멈춰도 인건비 손실이 60만 원 이상입니다. 5년 이상 쓰는 정품이 실제 현장 원가로는 훨씬 저렴합니다.']
+        ]
+      },
+      cheap_220v: {
+        label: '초저가 무인증 220V 미니 호이스트',
+        recModel: 'DU-250 / CP-500 정품 전동윈치',
+        points: [
+          ['1. 정전·과부하 브레이크 안전', '저가 미니 호이스트는 브레이크 라이닝이 얇아 정전 시 하중이 밀려 추락 사고 위험이 큽니다. 오라테크 정품은 0.05초 마그네틱 자동 브레이크로 정전 즉시 하중을 고정합니다.'],
+          ['2. 모터 코일 발열·듀티사이클', '알루미늄 코일 저가품은 10분 연속 양중 시 과열 단선됩니다. 순동 코일·정격 감속기 정품은 하루 종일 반복 양중해도 안정적입니다.'],
+          ['3. 중대재해처벌법 & 현장 반입', '관공서·대형 건설현장 안전 점검에서 무인증·표기 불명 저가 장비는 반입 자체가 거절됩니다. 정품 규격서·세금계산서·KC/안전 근거가 필수입니다.'],
+          ['4. 무선 리모컨·와이어 즉시 수급', '스위치 파손이나 와이어 교체 시 오라테크는 규격 부품을 당일 화물 발송해 현장 공백을 막아드립니다.']
+        ]
+      },
+      cheap_12v: {
+        label: '과장 스펙 직구 12V/24V 차량윈치',
+        recModel: 'DV-9000 특장차·구난 정품 윈치',
+        points: [
+          ['1. 실측 견인력 vs 과장 파운드 표기', '저가 직구품은 12,000lb로 표기해도 1층 권취 순간 최대치일 뿐 실작업 3~4층에서는 힘이 반토막 납니다. DV-9000은 실전 특장·구난 하중을 견디는 정격 기어트레인을 씁니다.'],
+          ['2. 방수·솔레노이드 내구성', '우천·제설·진흙 구난 현장에서 저가 솔레노이드 박스는 1시즌 만에 부식·고착됩니다. 밀폐형 컨트롤 박스와 고전류 배선 신뢰성이 핵심입니다.'],
+          ['3. 특장차 제작사 단골 부품 수급', '랙카·셀프로더는 하루 못 띄우면 매출이 끊깁니다. 모터·브레이크·리모컨 부품을 국내에서 바로 교체할 수 있어야 합니다.'],
+          ['4. 장착 브라켓·컨트롤 원스톱', '차량별 마운트·유무선 컨트롤까지 한 번에 맞춰 출고해 시공 시간과 불량률을 줄여드립니다.']
+        ]
+      },
+      cheap_battery: {
+        label: '무명 저가 배터리/전동 견인기',
+        recModel: 'PCW-3000LI (82V) / APW-6000 (36V STIHL)',
+        points: [
+          ['1. 배터리 호환성 & 수명', '무명 직구 배터리팩은 1년 뒤 추가 구매가 불가능해 본체까지 고철이 됩니다. PCW-3000LI(82V)와 APW-6000(STIHL 36V 호환)은 검증된 배터리 생태계를 사용합니다.'],
+          ['2. 초경량 8.5~9.5kg 1인 투입', '지하 공동구·산악·도심 야간작업에서 1인이 들고 이동해 매연·소음 없이 즉시 작업할 수 있는 실측 토크가 다릅니다.'],
+          ['3. 관공서·한전 채택 레퍼런스', '실제 한전 협력사·지자체·산림 현장에서 채택 중인 정품이라 공무팀 품의 통과가 훨씬 수월합니다.'],
+          ['4. 도르래 2배 배력 시스템 확장', '스윙도르래·저신율 로프와 결합 시 소형 배터리 윈치로도 1.5~3톤급 현장 작업을 안전하게 소화합니다.']
+        ]
+      }
+    };
+
+    const OBJECTION_OPENERS = {
+      price: '💬 "대표님, 처음 견적서 숫자만 보면 그렇게 느끼실 수 있습니다. 그런데 현장에서 한 번만 멈춰도 작업자 인건비가 제품 차액을 바로 넘겨버립니다."',
+      spec: '💬 "카탈로그 최대치 숫자만 비교하면 비슷해 보이지만, 실제 연속 작업 하중과 브레이크 안전 마진에서 완전히 다른 등급입니다."',
+      as: '💬 "장비 1대 값보다 중요한 게 납기 지연과 현장 중단 손실입니다. 고장 난 날 당일 부품이 나가느냐가 승부입니다."',
+      b2b: '💬 "공무팀·관공서 품의에 바로 붙이실 수 있게 정품 규격서, 비교견적서, 당일 전자세금계산서까지 5분 내로 보내드립니다."'
+    };
+
+    function getCounterPlainText() {
+      const type = document.getElementById('counterCompType')?.value || 'cheap_engine';
+      const obj = document.getElementById('counterObjection')?.value || 'price';
+      const d = COUNTER_LOGIC_DB[type] || COUNTER_LOGIC_DB.cheap_engine;
+      const lines = [
+        `[오라테크 정품 비교 안내 — ${d.recModel}]`,
+        OBJECTION_OPENERS[obj] || '',
+        '',
+        ...d.points.map(([t, b]) => `■ ${t}\n- ${b}`),
+        '',
+        '※ 오라테크(을지로 직영 정비실 · 오후 3시 이전 결제 당일 경동화물 출고 · 상담 1600-5157)'
+      ];
+      return lines.join('\n');
+    }
+
+    window.renderCounterLogicCard = function() {
+      const type = document.getElementById('counterCompType')?.value || 'cheap_engine';
+      const obj = document.getElementById('counterObjection')?.value || 'price';
+      const d = COUNTER_LOGIC_DB[type] || COUNTER_LOGIC_DB.cheap_engine;
+      const out = document.getElementById('counterCardOutput');
+      if (!out) return;
+      out.innerHTML = `
+        <div style="font-weight:900;color:#991b1b;margin-bottom:6px;">${escapeHtml(OBJECTION_OPENERS[obj] || '')}</div>
+        <div style="font-size:11.5px;font-weight:800;color:#1d4ed8;margin-bottom:8px;">추천 정품 대안: ${escapeHtml(d.recModel)}</div>
+        <div class="tool-out-grid">
+          ${d.points.map(([t, b]) => `<div class="tool-pt"><strong>${escapeHtml(t)}</strong>${escapeHtml(b)}</div>`).join('')}
+        </div>
+      `;
+    };
+    window.copyCounterScript = function() {
+      const txt = getCounterPlainText();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('📋 상담·카톡용 역공 멘트를 복사했습니다!', 'ok')).catch(() => showToast('복사 권한이 필요합니다.', 'warn'));
+      }
+    };
+    window.askCounterStrategy = function() {
+      const type = document.getElementById('counterCompType')?.value || 'cheap_engine';
+      const d = COUNTER_LOGIC_DB[type] || COUNTER_LOGIC_DB.cheap_engine;
+      sendQuickQuestion(`[${d.label}]과 비교하며 가격을 망설이는 고객에게 [${d.recModel}] 정품을 선택하게 만드는 ① 스마트스토어 비교표 카피 5줄, ② 전화 상담 클로징 멘트, ③ 상세페이지 신뢰 배지 문구를 만들어줘.`);
+    };
+
+    function computeFieldMatch() {
+      const ind = document.getElementById('fieldIndustry')?.value || 'forest';
+      const pwr = document.getElementById('fieldPower')?.value || 'none_battery';
+      const dir = document.getElementById('fieldDirection')?.value || 'pull';
+      const load = document.getElementById('fieldLoad')?.value || 'mid';
+
+      let primary = 'PCW-5000', sub = 'PCW-4000', why = '혼다 4행정 1톤 직선 견인(도르래 2배 배력 시 2톤)으로 산림·야외 장거리 작업 최적';
+      let bundle = '스윙도르래(PCA-1274) + 저신율 더블브레이드 로프 50m + 폴리에스터 슬링 + 락카라비너';
+      let safetyWarn = '';
+
+      if (dir === 'lift') {
+        safetyWarn = '⚠️ 수직 인양(들어올리기) 작업은 일반 견인 전용 윈치(PCW-5000 등) 사용이 금지됩니다! 반드시 정전 자동 브레이크·인양 인증을 갖춘 호이스트 또는 인양 전용 윈치(PCH 시리즈·DU/CP/LK)를 선택해야 합니다.';
+        if (pwr === 'none_battery' || pwr === 'none_engine') {
+          primary = load === 'light' ? 'PCH-1000' : 'PCH-2000';
+          sub = 'PCW-3000LI (견인 보조용 별도)';
+          why = '무전원 야외·전신주·산악 현장에서 수직 인양 안전 브레이크를 지원하는 포터블 인양 전용 캡스턴(PCH 시리즈)';
+          bundle = '인양 전용 인증 로프 + 전용 슬링벨트 + 안전 후크 도르래';
+        } else if (pwr === 'ac220') {
+          primary = load === 'light' ? 'DU-250' : (load === 'mid' ? 'CP-500 (220V)' : 'CP-1000 / 체인호이스트');
+          sub = 'KT-300 / DU-300A';
+          why = '일반 220V 콘센트 직결 + 0.05초 마그네틱 자동 브레이크로 비계·옥상·실내 자재 수직 양중에 최적';
+          bundle = '무선 리모컨 세트 + 전용 거치 브라켓 + 와이어 연장 옵션';
+        } else {
+          primary = 'LK / 극동 전동 체인호이스트 (380V)';
+          sub = 'CP-1000 (삼상 380V)';
+          why = '공장·설비 연속 수직 인양 및 고하중 안전 작업에 최적화된 산업용 380V 호이스트';
+          bundle = '전동 트롤리(빔 주행) + 과부하 방지장치 + 무선 리모컨';
+        }
+      } else {
+        if (pwr === 'none_battery' || ind === 'tunnel') {
+          primary = load === 'heavy' || load === 'xheavy' ? 'APW-6000 (36V STIHL 호환)' : 'PCW-3000LI (82V 무선)';
+          sub = primary.startsWith('APW') ? 'PCW-3000LI' : 'APW-6000';
+          why = '매연·소음 제로 + 초경량(8.5~9.5kg) 1인 휴대로 지하 공동구·터널·도심·산불방지 구역 발주 1위';
+          bundle = '예비 배터리팩 + 스윙도르래(2배 배력) + 저신율 로프 50m + 전용 수납가방';
+        } else if (pwr === 'dc12' || ind === 'truck') {
+          primary = 'DV-9000 (12V/24V)';
+          sub = 'DV-12000 / 유압윈치';
+          why = '셀프로더·특장차·농기계 구난 및 상하차에 검증된 고하중 차량용 정품 윈치';
+          bundle = '전용 마운트 브라켓 + 유무선 통합 리모컨 + 고강도 합성로프/후크';
+        } else if (pwr === 'ac220' || ind === 'build') {
+          primary = load === 'light' ? 'DU-250' : 'CP-500 (단상 220V)';
+          sub = 'DU-300A / KT-300';
+          why = '일반 220V 전원으로 간편 세팅·강력한 자동 브레이크를 제공하는 다목적 현장 윈치';
+          bundle = '무선 리모컨 + 스내치 활차 + 고정 브라켓';
+        } else if (pwr === 'ac380' || ind === 'factory') {
+          primary = 'CP-1000 / 산업용 380V 전동윈치';
+          sub = 'LK 전동 체인호이스트';
+          why = '공장·창고 고정 설치 및 고빈도 연속 견인 작업에 적합한 삼상 동력 윈치';
+          bundle = '방수 푸시버튼/무선리모컨 + 와이어로프 정품 세팅 + 안전 후크';
+        } else if (ind === 'power') {
+          primary = 'PCW-5000HS (고속 포설) / PCW-5000';
+          sub = 'PCW-3000LI (지하 공동구)';
+          why = '통신·전력 케이블 장거리 포설 시 속도(HS)와 무제한 로프 길이 대응이 압도적';
+          bundle = '케이블 그립(메쉬) + 코너 가이드 도르래 + 저신율 로프 100m';
+        } else {
+          primary = load === 'heavy' || load === 'xheavy' ? 'VF-150 / VF-155 (자동정렬)' : 'PCW-5000 (혼다 4행정)';
+          sub = 'PCW-4000 / PCW-5000';
+          why = '산림 벌목·원목 집재 현장에서 검증된 4행정 무제한 견인 및 자동 로프 정렬 내구성';
+          bundle = '스윙도르래(PCA-1274) + 원목 콘(스킹콘) + 저신율 로프 50m + 슬링';
+        }
+      }
+      return { primary, sub, why, bundle, safetyWarn, ind, pwr, dir, load };
+    }
+
+    window.renderFieldMatcher = function() {
+      const m = computeFieldMatch();
+      const out = document.getElementById('fieldMatchOutput');
+      if (!out) return;
+      out.innerHTML = `
+        ${m.safetyWarn ? `<div class="warn-banner" style="margin-bottom:8px;">${escapeHtml(m.safetyWarn)}</div>` : ''}
+        <div class="tool-out-grid">
+          <div class="tool-pt"><strong>🏆 1순위 추천 모델</strong><span style="font-size:13.5px;font-weight:900;color:#1d4ed8;">${escapeHtml(m.primary)}</span><br><span style="color:#64748b;">대안: ${escapeHtml(m.sub)}</span></div>
+          <div class="tool-pt"><strong>📦 필수 추천 번들 (객단가↑)</strong>${escapeHtml(m.bundle)}</div>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:#334155;"><b>추천 사유:</b> ${escapeHtml(m.why)}</div>
+      `;
+    };
+    window.copyFieldRecommend = function() {
+      const m = computeFieldMatch();
+      const txt = [
+        `[오라테크 현장 맞춤 장비 추천안]`,
+        `■ 1순위 추천: ${m.primary} (대안: ${m.sub})`,
+        `■ 추천 사유: ${m.why}`,
+        `■ 필수 번들 구성: ${m.bundle}`,
+        m.safetyWarn ? `■ 안전 유의: ${m.safetyWarn}` : '',
+        `※ 오후 3시 이전 결제 당일 경동화물 출고 · 전자세금계산서/G2B 비교견적 5분 발급 (오라테크 1600-5157)`
+      ].filter(Boolean).join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('📋 현장 맞춤 추천 견적안을 복사했습니다!', 'ok')).catch(() => showToast('복사 권한이 필요합니다.', 'warn'));
+      }
+    };
+    window.askFieldMatcherStrategy = function() {
+      const m = computeFieldMatch();
+      setFocusModelCode(m.primary.split(' ')[0]);
+      sendQuickQuestion(`현장 조건(${m.dir === 'lift' ? '수직 인양' : '수평 견인'})에 맞춰 [${m.primary}] + [${m.bundle}] 조합을 제안하려고 해. 이 고객에게 보낼 카톡 견적 제안 멘트와 안전 주의사항, 그리고 업셀링 포인트를 깔끔하게 정리해줘.`);
+    };
+
+    // ==================== ⑤ 실행 전략 핀 고정 & 성과 추적 보드 ====================
+    function loadPinnedStrategies() {
+      try {
+        const raw = localStorage.getItem(PINS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) PINNED_STRATEGIES = parsed;
+        }
+      } catch (_) {}
+      renderPinnedStrategies();
+    }
+    function savePinnedStrategies() {
+      try { localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(PINNED_STRATEGIES)); } catch (_) {}
+      renderPinnedStrategies();
+    }
+    window.pinStrategyFromAi = function(data) {
+      const id = 'pin_' + Date.now();
+      const recModel = data.recommendedModel || getFocusModelCode() || '오라테크';
+      const firstAction = (data.preferredActions && data.preferredActions[0]) || (data.reply || '').slice(0, 90);
+      PINNED_STRATEGIES.unshift({
+        id,
+        title: data.headline || '시장전략 실행 과제',
+        model: recModel,
+        action: firstAction,
+        status: 'TODO',
+        memo: '',
+        createdAt: new Date().toLocaleDateString('ko-KR')
+      });
+      savePinnedStrategies();
+      showToast('📌 [실행 전략] 보드에 핀 고정 완료!', 'ok');
+    };
+    window.cyclePinStatus = function(id) {
+      const order = ['TODO', 'DOING', 'DONE'];
+      const item = PINNED_STRATEGIES.find(p => p.id === id);
+      if (!item) return;
+      item.status = order[(order.indexOf(item.status) + 1) % order.length];
+      savePinnedStrategies();
+    };
+    window.updatePinMemo = function(id, val) {
+      const item = PINNED_STRATEGIES.find(p => p.id === id);
+      if (!item) return;
+      item.memo = val;
+      try { localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(PINNED_STRATEGIES)); } catch (_) {}
+    };
+    window.deletePinItem = function(id) {
+      PINNED_STRATEGIES = PINNED_STRATEGIES.filter(p => p.id !== id);
+      savePinnedStrategies();
+      showToast('핀 고정 전략을 삭제했습니다.', 'warn');
+    };
+    window.filterPins = function(st, btnEl) {
+      ACTIVE_PIN_FILTER = st;
+      document.querySelectorAll('#pinFilters .filter-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPinnedStrategies();
+    };
+    window.exportPinnedStrategies = function() {
+      if (!PINNED_STRATEGIES.length) { showToast('내보낼 실행 전략이 아직 없습니다.', 'warn'); return; }
+      const lines = PINNED_STRATEGIES.map((p, i) => `${i+1}. [${p.status}] (${p.model}) ${p.title}\n   - 액션: ${p.action}\n   - 성과메모: ${p.memo || '미기입'} (${p.createdAt})`);
+      const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `오라테크_실행전략보드_${new Date().toISOString().slice(0,10)}.txt`;
+      a.click();
+      showToast('📤 실행 전략 보드를 텍스트로 저장했습니다.', 'ok');
+    };
+    function renderPinnedStrategies() {
+      const badge = document.getElementById('pinCountBadge');
+      if (badge) badge.textContent = String(PINNED_STRATEGIES.length);
+      const wrap = document.getElementById('pinnedStrategyList');
+      if (!wrap) return;
+      const list = PINNED_STRATEGIES.filter(p => ACTIVE_PIN_FILTER === 'ALL' || p.status === ACTIVE_PIN_FILTER);
+      if (!list.length) {
+        wrap.innerHTML = `<div class="tool-out-box" style="text-align:center;color:#64748b;padding:24px 12px;">📌 아직 고정된 실행 전략이 없습니다.<br>우측 AI 전략 답변 하단의 <b>[📌 실행 보드에 핀 고정]</b> 버튼을 눌러 실행 과제를 모아두고 전/후 ROAS·매출을 기록해 보세요.</div>`;
+        return;
+      }
+      const stLabel = { TODO: '⏳ 대기', DOING: '🔥 실행중', DONE: '✅ 완료' };
+      const stCls = { TODO: 'todo', DOING: 'doing', DONE: 'done' };
+      const cardCls = { TODO: '', DOING: 'st-doing', DONE: 'st-done' };
+      wrap.innerHTML = list.map(p => `
+        <div class="pin-card ${cardCls[p.status] || ''}">
+          <div class="pin-head">
+            <div>
+              <div class="pin-title">${escapeHtml(p.title)}</div>
+              <div class="pin-meta">${escapeHtml(p.model)} · 등록 ${escapeHtml(p.createdAt)}</div>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <button type="button" class="pin-status-btn ${stCls[p.status] || 'todo'}" onclick="cyclePinStatus('${p.id}')" title="클릭 시 상태 변경">${stLabel[p.status] || '⏳ 대기'}</button>
+              <button type="button" class="btn btn-muted" style="padding:2px 7px;font-size:11px;" onclick="deletePinItem('${p.id}')">✕</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#334155;line-height:1.5;">${escapeHtml(p.action)}</div>
+          <div class="pin-memo-row">
+            <span style="font-size:11px;font-weight:800;color:#475569;white-space:nowrap;">성과 메모:</span>
+            <input type="text" class="pin-memo-input" value="${escapeHtml(p.memo || '')}" placeholder="예: 번들 적용 후 ROAS 840% → 1,210% / 월 +3건" oninput="updatePinMemo('${p.id}', this.value)" />
+          </div>
+        </div>
+      `).join('');
+    }
+
     renderMatrix();
     renderKeywordRoasSvg([], false);
     renderSeasonCalendar();
     calcBundleSim();
+    calcGoalReverseSim();
+    renderCounterLogicCard();
+    renderFieldMatcher();
     renderWasteKeywordDiag([], false);
+    loadPinnedStrategies();
     loadCatalogFull377();
     if (!restorePersistedChatHistory()) {
       seedInitialGreeting();
