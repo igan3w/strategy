@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <!-- ORA_PWA_META_END -->
-  <title>(주)오라테크 | 윈치·호이스트 시장 수요 레이더 &amp; 대화형 판매 전략 AI (Gemini 4 Carbon)</title>
+  <title>오라테크 | 윈치·호이스트 시장 수요 레이더 &amp; 실데이터 판매 전략 AI</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
@@ -542,6 +542,154 @@
       .hero-header { padding: 14px 16px; }
       .main-wrap { padding: 12px 12px 28px; }
     }
+
+    /* Stage 3: Season Calendar, Bundle Margin Simulator & Waste Keyword Diagnostic */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .s3-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .s3-head {
+      padding: 11px 14px;
+      background: linear-gradient(90deg, #f8fafc, #eff6ff);
+      border-bottom: 1px solid #dbeafe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #07225a;
+    }
+    .s3-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .month-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .m-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 5px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .m-pill.now { border-color: #38bdf8; color: #0369a1; }
+    .m-pill.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .season-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sim-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .sim-field input, .sim-field select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fff;
+    }
+    .sim-addons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .sim-addon {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 5px 7px;
+      cursor: pointer;
+    }
+    .sim-result {
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sim-res-num { font-size: 14.5px; font-weight: 900; color: #059669; }
+    .diag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .diag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .diag-item.good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .diag-item.bad { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .s3-action-btn {
+      margin-top: auto;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #0f3d99;
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .s3-action-btn:hover { background: #1d4ed8; }
+    @media (max-width: 1120px) {
+      .s3-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -553,7 +701,7 @@
       <a href="https://igan3w.github.io/erp/" data-local="/erp/" target="_blank" class="eco-pill">🏢 ERP</a>
       <a href="https://igan3w.github.io/orawinch/" data-local="/orawinch" target="_blank" class="eco-pill">🌐 공식홈</a>
       <a href="https://igan3w.github.io/studio/" data-local="/studio" target="_blank" class="eco-pill">🛠️ 상세 스튜디오</a>
-      <a href="https://naver-store-ai-manager-production.up.railway.app/" data-local="/" target="_blank" class="eco-pill">📊 스토어AI 김대리</a>
+      <a href="https://oratech-manager.onrender.com/" data-local="/" target="_blank" class="eco-pill">📊 스토어AI 김대리</a>
       <a href="https://igan3w.github.io/sourcing/" data-local="/sourcing" target="_blank" class="eco-pill">🌏 1688 소싱랩</a>
       <a href="https://igan3w.github.io/strategy/" data-local="/strategy" class="eco-pill active">📈 시장전략 AI</a>
       <a href="https://igan3w.github.io/notes/" data-local="/notes" target="_blank" class="eco-pill">📝 노션+ 데일리</a>
@@ -570,13 +718,14 @@
       <div class="logo-badge">📈</div>
       <div>
         <h1>
-          (주)오라테크 윈치·호이스트 시장 수요 레이더 &amp; 대화형 판매 전략실
-          <span class="carbon-chip">💎 Gemini 4.0 Carbon 실시간 자문</span>
+          오라테크 윈치·호이스트 시장 수요 레이더 &amp; 대화형 판매 전략실
+          <span class="carbon-chip">💎 실데이터 · 377종 카탈로그 연동 전략실</span>
         </h1>
         <p>실시간 키워드 ROAS · 선호 vs 비선호 스펙 판별 · 번들 객단가 &amp; B2B 공략 전략 대화형 코파일럿</p>
       </div>
     </div>
     <div class="header-actions">
+      <button type="button" class="btn btn-glass" onclick="openPinModal()" id="btnAdminPin">🔐 사내 PIN 연동</button>
       <button type="button" class="btn btn-glass" onclick="openApiKeyModal()">🔑 API 키 설정</button>
       <button type="button" class="btn btn-glass" onclick="exportStrategyReport()">📄 전략 리포트 저장</button>
       <button type="button" class="btn btn-emerald" onclick="openGithubSyncModal()">🐙 7대 사이트 GitHub 배포</button>
@@ -587,22 +736,22 @@
     <!-- Top 4 KPI Cards (Dynamically Hydrated from /api/state when live!) -->
     <section class="kpi-row">
       <div class="kpi-card emerald">
-        <div class="kpi-label"><span>🔥 시장 수요 TOP · 라이브 평균 ROAS</span><span class="kpi-live-tag" id="kpiLiveTag1">LIVE</span></div>
+        <div class="kpi-label"><span>🔥 시장 수요 TOP · 라이브 평균 ROAS</span><span class="kpi-live-tag on" id="kpiLiveTag1" style="background:#f1f5f9;color:#475569;">참고 추정</span></div>
         <div class="kpi-val" id="kpiVal1">무선 배터리 · 경량 4행정 캡스턴</div>
         <div class="kpi-sub" id="kpiSub1">PCW-3000LI · PCW-5000 현장 발주 +34% 비중 확대</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label"><span>💰 주간 스토어 성과 · 핵심 번들 레버</span><span class="kpi-live-tag" id="kpiLiveTag2">LIVE</span></div>
+        <div class="kpi-label"><span>💰 주간 스토어 성과 · 핵심 번들 레버</span><span class="kpi-live-tag on" id="kpiLiveTag2" style="background:#f1f5f9;color:#475569;">참고 추정</span></div>
         <div class="kpi-val" id="kpiVal2">도르래·로프 프로 풀패키지</div>
         <div class="kpi-sub" id="kpiSub2">본체 단품 대비 건당 +35~65만 원 / 클레임 80%↓</div>
       </div>
       <div class="kpi-card warn">
-        <div class="kpi-label"><span>⚠️ 재고·비선호 이탈 모니터링</span><span class="kpi-live-tag" id="kpiLiveTag3">LIVE</span></div>
+        <div class="kpi-label"><span>⚠️ 재고·비선호 이탈 모니터링</span><span class="kpi-live-tag on" id="kpiLiveTag3" style="background:#f1f5f9;color:#475569;">참고 추정</span></div>
         <div class="kpi-val" id="kpiVal3">40kg+ 철드럼 · 저가 무인증 카피</div>
         <div class="kpi-sub" id="kpiSub3">과열·A/S 부재·무게 부담으로 산림/전력/조경 현장 기피</div>
       </div>
       <div class="kpi-card amber">
-        <div class="kpi-label"><span>🏛️ B2B 피크 · 김대리 결재/CS 현황</span><span class="kpi-live-tag" id="kpiLiveTag4">LIVE</span></div>
+        <div class="kpi-label"><span>🏛️ B2B 피크 · 김대리 결재/CS 현황</span><span class="kpi-live-tag on" id="kpiLiveTag4" style="background:#f1f5f9;color:#475569;">참고 추정</span></div>
         <div class="kpi-val" id="kpiVal4">평일 09~11시 · 14~16시 법인결제</div>
         <div class="kpi-sub" id="kpiSub4">당일 세금계산서·G2B 비교견적 5분 발급 시 전환 극대화</div>
       </div>
@@ -638,7 +787,7 @@
           <!-- Horizontal Market Momentum Bar Chart -->
           <div class="chart-box">
             <div style="font-size:12.5px;font-weight:900;color:#07225a;margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-              <span>📊 국내 현장 구매 선호도 지수 (100점 만점 · (주)오라테크 실무 체감지표)</span>
+              <span>📊 국내 현장 구매 선호도 지수 (참고 추정치 · 실무 체감 기준)</span>
               <span style="color:#64748b;font-size:11px;">녹색: 확장 집중 / 적색: 단품 경쟁 회피</span>
             </div>
             <div id="momentumBars"></div>
@@ -682,7 +831,7 @@
                 <option value="PCW-5000">PCW-5000 (혼다 4행정 엔진 1톤)</option>
                 <option value="PCW-4000">PCW-4000 (원심클러치 산악용)</option>
                 <option value="DU-250">DU-250 (220V 소형 자재양중기)</option>
-                <option value="CP-500">CP-500 (중량 500kg 전동호이스트)</option>
+                <option value="CP-500">CP-500 (단상/삼상 500kg 전동윈치)</option>
                 <option value="VF-150">VF-150 (도크마 자동정렬 산림윈치)</option>
                 <option value="DV-9000">DV-9000 (12V/24V 특장차 구난윈치)</option>
               </select>
@@ -696,7 +845,100 @@
         </div>
       </div>
     </section>
+
+    <!-- Stage 3: 3-Module Actionable Revenue & Strategy Workbench -->
+    <section class="s3-grid">
+      <!-- ① 시즌·업종 수요 캘린더 -->
+      <div class="s3-card">
+        <div class="s3-head">
+          <span>📅 1~12월 시즌·업종 수요 캘린더</span>
+          <span id="seasonNowBadge" style="font-size:11px;background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:999px;">현재 월 자동감지</span>
+        </div>
+        <div class="s3-body">
+          <div class="month-pills" id="seasonMonthPills"></div>
+          <div class="season-box" id="seasonDetailBox"></div>
+          <button type="button" class="s3-action-btn" onclick="askSeasonStrategy()">💬 선택한 월 시즌 공략 전략 AI에게 묻기 →</button>
+        </div>
+      </div>
+
+      <!-- ② 본체 vs 번들 객단가·마진 시뮬레이터 -->
+      <div class="s3-card">
+        <div class="s3-head">
+          <span>🧮 본체 vs 번들 마진 시뮬레이터</span>
+          <span style="font-size:11px;color:#059669;">실시간 수익 계산</span>
+        </div>
+        <div class="s3-body">
+          <div class="sim-row">
+            <div class="sim-field">
+              <label>프리셋 모델</label>
+              <select id="simPreset" onchange="applyBundlePreset()">
+                <option value="PCW-5000">PCW-5000 (판매 295만)</option>
+                <option value="PCW-3000LI">PCW-3000LI (판매 265만)</option>
+                <option value="DU-250">DU-250 (판매 58만)</option>
+                <option value="VF-150">VF-150 (판매 320만)</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label>월 예상 판매량 (건)</label>
+              <input id="simQty" type="number" min="1" max="500" value="8" oninput="calcBundleSim()" />
+            </div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-field">
+              <label>본체 판매가 (만 원)</label>
+              <input id="simPrice" type="number" min="1" value="295" oninput="calcBundleSim()" />
+            </div>
+            <div class="sim-field">
+              <label>본체 매입원가 (만 원)</label>
+              <input id="simCost" type="number" min="1" value="225" oninput="calcBundleSim()" />
+            </div>
+          </div>
+          <div class="sim-addons">
+            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="스윙도르래" data-sell="18" data-cost="10" checked onchange="calcBundleSim()" /> 스윙도르래 (+18만)</label>
+            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="전용 저신율로프" data-sell="24" data-cost="13" checked onchange="calcBundleSim()" /> 전용 로프 (+24만)</label>
+            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="슬링·카라비너" data-sell="9" data-cost="4" onchange="calcBundleSim()" /> 슬링·샤클 (+9만)</label>
+            <label class="sim-addon"><input type="checkbox" class="sim-chk" data-name="무선 리모컨" data-sell="16" data-cost="8" onchange="calcBundleSim()" /> 무선 리모컨 (+16만)</label>
+          </div>
+          <div class="sim-result" id="simResultBox"></div>
+          <button type="button" class="s3-action-btn" onclick="askBundleSimStrategy()">💬 이 번들 구성 판매전략·옵션 카피 짜기 →</button>
+        </div>
+      </div>
+
+      <!-- ③ 낭비 광고비 & 효자 키워드 자동 진단 -->
+      <div class="s3-card">
+        <div class="s3-head">
+          <span>🎯 효자 vs 낭비 키워드 자동 진단</span>
+          <span id="diagSourceBadge" style="font-size:11px;background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:999px;">벤치마크</span>
+        </div>
+        <div class="s3-body">
+          <div id="diagSummaryLine" style="font-size:12px;font-weight:800;color:#334155;"></div>
+          <div class="diag-list" id="diagKeywordList"></div>
+          <button type="button" class="s3-action-btn" onclick="askWasteKeywordStrategy()">💬 낭비 키워드 입찰·제외어 개선안 묻기 →</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Inline Admin PIN Modal (for GitHub Pages -> Render 401 auth) -->
+  <div id="pinModal" class="modal-bg" onclick="if(event.target===this)closeModal('pinModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;font-weight:900;color:var(--navy-900);">🔐 오라테크 사내 PIN 연동</h3>
+        <button type="button" class="btn btn-muted" style="padding:4px 9px;" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--ink-700);margin:0 0 10px;line-height:1.55;">
+        GitHub Pages(<code>igan3w.github.io</code>)에서 Render 실서버(<code>oratech-manager.onrender.com</code>)의 실시간 김대리·ERP·광고 DB를 불러오려면 사내 관리자 PIN을 1회 입력해 주세요.
+      </p>
+      <input id="adminPinInputField" type="password" inputmode="numeric" class="modal-input" placeholder="사내 PIN 입력" />
+      <div style="font-size:11px;color:var(--ink-500);margin-top:6px;">
+        브라우저 로컬(<code>ora_admin_pin</code>)에만 저장되며 <code>x-admin-pin</code> 헤더로 안전하게 전송됩니다.
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button type="button" class="btn btn-muted" onclick="clearAdminPin()">연동 해제</button>
+        <button type="button" class="btn btn-primary" onclick="savePinModal()">🔓 저장 후 실데이터 연결</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Inline API Key Modal (No jarring native prompt/alert) -->
   <div id="apiKeyModal" class="modal-bg" onclick="if(event.target===this)closeModal('apiKeyModal')">
@@ -706,7 +948,7 @@
         <button type="button" class="btn btn-muted" style="padding:4px 9px;" onclick="closeModal('apiKeyModal')">✕</button>
       </div>
       <p style="font-size:12px;color:var(--ink-700);margin:0 0 10px;">
-        로컬/Railway 서버에 연결되어 있으면 비워두어도 자동 작동합니다. 정적 GitHub Pages에서 직접 Carbon AI를 호출할 때 키를 입력하세요.
+        로컬/Render 서버에 연결되어 있으면 비워두어도 자동 작동합니다. 정적 GitHub Pages에서 직접 Carbon AI를 호출할 때 키를 입력하세요.
       </p>
       <input id="apiKeyInputField" type="password" class="modal-input" placeholder="AIza... 또는 AQ...." />
       <div style="font-size:11px;color:var(--ink-500);margin-top:6px;">
@@ -741,15 +983,98 @@
   <div id="toastWrap" class="toast-wrap"></div>
 
   <script>
-    const IS_APP_SERVER = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.up.railway.app'));
-    const API_BASE = IS_APP_SERVER ? '' : 'https://naver-store-ai-manager-production.up.railway.app';
+    const IS_APP_SERVER = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || (location.hostname.endsWith('.up.railway.app') || location.hostname.endsWith('.onrender.com')));
+    const API_BASE = IS_APP_SERVER ? '' : 'https://oratech-manager.onrender.com';
     const HISTORY_STORAGE_KEY = 'ora_strategy_history_v2';
     const LEGACY_HISTORY_KEY = 'ora_strategy_history_v1';
 
-    // Rewrite ecosystem bar links to same-origin routes when running on localhost or Railway
+    // Rewrite ecosystem bar links to same-origin routes when running on localhost or Render
     document.querySelectorAll('.eco-pill[data-local]').forEach(a => {
       if (IS_APP_SERVER) a.href = a.getAttribute('data-local');
     });
+
+    let ORA_CATALOG_FULL_LIST = [];
+    let LAST_DIAG_KEYWORDS = [];
+    let SELECTED_SEASON_MONTH = new Date().getMonth() + 1;
+
+    function getStoredAdminPin() {
+      return (localStorage.getItem('ora_admin_pin') || '').trim();
+    }
+    function getAuthHeaders(extra = {}) {
+      const h = { ...extra };
+      const pin = getStoredAdminPin();
+      if (pin) h['x-admin-pin'] = pin;
+      return h;
+    }
+    window.openPinModal = function() {
+      const inp = document.getElementById('adminPinInputField');
+      if (inp) inp.value = getStoredAdminPin();
+      openModal('pinModal');
+    };
+    window.savePinModal = function() {
+      const val = (document.getElementById('adminPinInputField')?.value || '').trim();
+      localStorage.setItem('ora_admin_pin', val);
+      closeModal('pinModal');
+      showToast('🔐 사내 PIN 저장 완료 — 실서버 DB 재연결 중...', 'ok');
+      loadLiveErpState();
+    };
+    window.clearAdminPin = function() {
+      localStorage.removeItem('ora_admin_pin');
+      closeModal('pinModal');
+      showToast('PIN 저장을 해제했습니다.', 'warn');
+      loadLiveErpState();
+    };
+
+    function getCatalogSpecTextForCode(code) {
+      if (!code || !ORA_CATALOG_FULL_LIST.length) return '';
+      const norm = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const tk = norm(code);
+      const found = ORA_CATALOG_FULL_LIST.find(item =>
+        norm(item.code) === tk || norm(item.id) === tk ||
+        (Array.isArray(item.specTables) && item.specTables.some(t => Array.isArray(t) && Array.isArray(t[0]) && t[0].some(c => norm(c) === tk)))
+      );
+      if (!found) return '';
+      return [
+        `등록명: ${found.name} (${found.cat}/${found.subCat})`,
+        found.cap ? `실하중: ${found.cap}` : '',
+        `인양안전: ${found.liftSafe ? '수직 인양 가능' : '수평 견인 전용'}`,
+        found.specSummary ? `제원요약: ${found.specSummary}` : ''
+      ].filter(Boolean).join(' | ');
+    }
+
+    async function loadCatalogFull377() {
+      try {
+        const res = await fetch(`${API_BASE}/ora_catalog_full.json`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const list = await res.json();
+        if (!Array.isArray(list) || !list.length) return;
+        ORA_CATALOG_FULL_LIST = list;
+        const sel = document.getElementById('focusModelSelect');
+        if (!sel) return;
+        const existing = new Set(Array.from(sel.options).map(o => o.value));
+        const byCat = new Map();
+        list.forEach(item => {
+          const code = String(item.code || item.id || '').trim();
+          if (!code || existing.has(code)) return;
+          existing.add(code);
+          const cat = item.subCat || item.cat || '기타 카탈로그';
+          if (!byCat.has(cat)) byCat.set(cat, []);
+          byCat.get(cat).push(item);
+        });
+        byCat.forEach((items, catName) => {
+          const grp = document.createElement('optgroup');
+          grp.label = `📦 ${catName} (${items.length}종)`;
+          items.forEach(it => {
+            const opt = document.createElement('option');
+            opt.value = String(it.code || it.id).trim();
+            const capTxt = it.cap && !/제원표/.test(it.cap) ? ` · ${it.cap}` : '';
+            opt.textContent = `${opt.value} — ${String(it.name || '').slice(0, 22)}${capTxt}`;
+            grp.appendChild(opt);
+          });
+          sel.appendChild(grp);
+        });
+      } catch (_) {}
+    }
 
     function getStoredGeminiKey() {
       return (localStorage.getItem('ora_gemini_key') || localStorage.getItem('ora_gemini_api_key') || '').trim();
@@ -785,8 +1110,8 @@
         badgeText: '🔥 수요 급성장 · 선호 1위',
         trend: '+38% YoY',
         trendDir: 'up',
-        name: '무선 배터리 캡스턴 (PCW-3000LI · APW-6000)',
-        why: '지하 공동구·터널·도심 야간작업·산불방지 현장에서 매연·소음 제로 + 9.5kg 경량으로 관공서·한전 발주 최우선 채택.',
+        name: '무선 배터리 캡스턴 (PCW-3000LI 82V · APW-6000 36V)',
+        why: '지하 공동구·터널·도심 야간작업·산불방지 현장에서 매연·소음 제로 + 경량 본체(PCW-3000LI 9.5kg / APW-6000 8.5kg·STIHL 배터리 호환)로 관공서·한전 발주 최우선 채택.',
         footerHint: '추천: 배터리 2팩 + 도르래 무소음 풀세트',
         score: 94,
         barColor: '#059669'
@@ -1083,7 +1408,7 @@
       const posterPrompt = data.studioPosterPrompt || `${recCode} 핵심 장점과 도르래 2배 배력, 오라테크 정품 A/S를 강조한 올인원 상세페이지 통이미지`;
       const studioUrl = getStudioLink(recCode, posterPrompt);
       const notesUrl = getNotesImportLink(data);
-      const kimUrl = IS_APP_SERVER ? '/' : 'https://naver-store-ai-manager-production.up.railway.app/';
+      const kimUrl = IS_APP_SERVER ? '/' : 'https://oratech-manager.onrender.com/';
       const sourcingUrl = IS_APP_SERVER ? '/sourcing' : 'https://igan3w.github.io/sourcing/';
 
       const prefHtml = (data.preferredActions || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
@@ -1154,16 +1479,18 @@
           text: m.role === 'user' ? m.text : `${m.data?.headline || ''}\n${m.data?.reply || m.text || ''}`
         }));
 
-        // 1) Try same-origin (localhost / Railway) or Railway API /api/strategy/chat
+        // 1) Try same-origin (localhost / Render) or Render API /api/strategy/chat
         try {
           const r = await fetch(`${API_BASE}/api/strategy/chat`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({
               message: q,
               history: compactHistory,
               focusCategory: activeFilter,
-              selectedProductCode: selectedCode
+              selectedProductCode: selectedCode,
+              catalogSpecText: getCatalogSpecTextForCode(selectedCode)
             })
           });
           if (r.ok) {
@@ -1172,35 +1499,36 @@
           }
         } catch (_) {}
 
-        // 2) Fallback to direct Gemini 4 Carbon REST with x-goog-api-key header & !p.thought filter
+        // 2) Fallback to direct Gemini REST (valid public models: gemini-2.5-flash -> gemini-2.0-flash)
         if (!result) {
           const userKey = getStoredGeminiKey();
           if (userKey) {
-            try {
-              const directPrompt = `대한민국 산업용 윈치·호이스트 전문 기업 (주)오라테크의 수석 전략이사로서 답하세요. AI 슬롭 없이 실무 한국어로 JSON만 응답하세요.
-질문: "${q}" (집중모델: ${selectedCode || '전체'})
+            const specCtx = getCatalogSpecTextForCode(selectedCode);
+            const directPrompt = `대한민국 산업용 윈치·호이스트 전문 개인사업자 오라테크(주식회사/법인 표기 절대 금지, 반드시 '오라테크'로만 표기)의 수석 전략이사로서 답하세요. AI 슬롭 없이 실무 한국어로 JSON만 응답하세요.
+현재 시점: ${new Date().getMonth() + 1}월 | 질문: "${q}" (집중모델: ${selectedCode || '전체'}${specCtx ? ' / 실측제원: ' + specCtx : ''})
 JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문장","preferredActions":["선호 집중 액션1","선호 집중 액션2"],"avoidOrPivotActions":["비선호 전환 액션1","비선호 전환 액션2"],"recommendedModel":"PCW-5000 또는 PCW-3000LI 또는 DU-250","recommendedKeywords":["키워드1","키워드2","키워드3"],"studioPosterPrompt":"통이미지 제작 프롬프트 1줄"}`;
-              const r2 = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-goog-api-key': userKey
-                },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: directPrompt }] }],
-                  generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
-                })
-              });
-              if (r2.ok) {
-                const j2 = await r2.json();
-                const c = j2.candidates?.[0];
-                const txt = (c?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('\n');
-                if (txt) {
-                  result = parseCarbonJsonText(txt);
-                  result.modelUsed = 'gemini-4-carbon (direct)';
+            for (const mName of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+              try {
+                const r2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': userKey },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: directPrompt }] }],
+                    generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
+                  })
+                });
+                if (r2.ok) {
+                  const j2 = await r2.json();
+                  const c = j2.candidates?.[0];
+                  const txt = (c?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('\n');
+                  if (txt) {
+                    result = parseCarbonJsonText(txt);
+                    result.modelUsed = `${mName} (direct)`;
+                    break;
+                  }
                 }
-              }
-            } catch (_) {}
+              } catch (_) {}
+            }
           }
         }
 
@@ -1256,7 +1584,7 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
 
     window.exportStrategyReport = function() {
       const content = document.getElementById('strategyChatStream').innerHTML;
-      const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>오라테크 시장전략 AI 브리핑</title><style>body{font-family:Pretendard,Malgun Gothic,sans-serif;max-width:900px;margin:30px auto;padding:20px;line-height:1.65;background:#f8fafc;}.msg-user{background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:10px;margin:10px 0;}.msg-ai{background:#fff;border:1px solid #cbd5e1;padding:16px;border-radius:12px;margin:10px 0;}.ai-bridges{display:none;}</style></head><body><h1>(주)오라테크 윈치·호이스트 시장 전략 리포트</h1><p>생성 일시: ${new Date().toLocaleString('ko-KR')}</p>${content}</body></html>`;
+      const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>오라테크 시장전략 AI 브리핑</title><style>body{font-family:Pretendard,Malgun Gothic,sans-serif;max-width:900px;margin:30px auto;padding:20px;line-height:1.65;background:#f8fafc;}.msg-user{background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:10px;margin:10px 0;}.msg-ai{background:#fff;border:1px solid #cbd5e1;padding:16px;border-radius:12px;margin:10px 0;}.ai-bridges{display:none;}</style></head><body><h1>오라테크 윈치·호이스트 시장 전략 리포트</h1><p>생성 일시: ${new Date().toLocaleString('ko-KR')}</p>${content}</body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1279,7 +1607,8 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
       try {
         const r = await fetch(`${API_BASE}/api/github/sync-all-four`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ githubToken: localStorage.getItem('ora_gh_token') || '' })
         });
         const j = await r.json().catch(() => ({}));
@@ -1313,7 +1642,19 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
       const box = document.getElementById('erpLiveSnapshot');
       const statusEl = document.getElementById('connStatusPill');
       try {
-        const r = await fetch(`${API_BASE}/api/state`);
+        const r = await fetch(`${API_BASE}/api/state`, {
+          credentials: 'include',
+          headers: getAuthHeaders()
+        });
+        if (r.status === 401) {
+          renderKeywordRoasSvg([], false);
+          renderWasteKeywordDiag([], false);
+          if (statusEl) statusEl.textContent = '🔐 사내 PIN 연동 필요';
+          if (box) {
+            box.innerHTML = `🔐 <b>Render 실서버 PIN 인증 필요</b> — 우측 상단 <b>[사내 PIN 연동]</b> 버튼을 눌러 PIN을 1회 입력하시면 실시간 김대리 키워드 ROAS·재고·매출 DB가 즉시 연결됩니다. <button type="button" onclick="openPinModal()" style="margin-left:6px;padding:3px 9px;border:none;border-radius:6px;background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;">PIN 입력하기</button>`;
+          }
+          return;
+        }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const db = await r.json();
         const products = db.products || [];
@@ -1353,8 +1694,13 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
         document.getElementById('kpiSub4').textContent = '평일 09~11시 · 14~16시 법인결제 피크 즉시 대응 권장';
         document.getElementById('kpiLiveTag4')?.classList.add('on');
 
+        ['kpiLiveTag1','kpiLiveTag2','kpiLiveTag3','kpiLiveTag4'].forEach(tid => {
+          const el = document.getElementById(tid);
+          if (el) { el.textContent = 'LIVE 실측'; el.style.background = '#d1fae5'; el.style.color = '#065f46'; }
+        });
         populateFocusModelsFromDb(products);
         renderKeywordRoasSvg(keywords, true);
+        renderWasteKeywordDiag(keywords, true);
 
         if (statusEl) statusEl.textContent = `💎 ${db.config?.geminiModel || 'gemini-4-carbon'} 실시간 연동`;
         if (box) {
@@ -1362,9 +1708,10 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
         }
       } catch (_) {
         renderKeywordRoasSvg([], false);
+        renderWasteKeywordDiag([], false);
         if (statusEl) statusEl.textContent = '🌐 스탠드얼론 시장전략 모드';
         if (box) {
-          box.innerHTML = `📌 <b>독립 웹 모드 동작 중</b> — Railway/로컬 서버 연결 시 실시간 키워드 ROAS·재고 현황이 자동 반영됩니다.`;
+          box.innerHTML = `📌 <b>독립 웹 모드 동작 중</b> — Render 실서버 연결 또는 <b>[사내 PIN 연동]</b> 시 실시간 키워드 ROAS·재고 현황이 자동 반영됩니다.`;
         }
       }
     }
@@ -1427,8 +1774,143 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
       return false;
     }
 
+    // ==================== Stage 3: 시즌 캘린더 · 번들 마진 시뮬레이터 · 낭비 키워드 진단 ====================
+    const SEASON_DATA = {
+      1: { title: '1월 · 동절기 제설·설비보수 & 신년 관공서 예산 편성', sectors: '특장차 제설/구난 · 실내 리모델링 · 관공서 단가 문의', models: 'DV-9000 · DU-250 · PCW-3000LI', pitch: '신년 관공서 비교견적서·규격서 사전 발송 + 실내 무매연 배터리/220V 양중기 집중' },
+      2: { title: '2월 · 봄철 착공·산림 벌목 사전 발주 준비기', sectors: '산림조합 · 조경업체 · 특장차 출고 준비', models: 'PCW-5000 · VF-150 · DV-9000', pitch: '3월 착공 전 재고 확보 프로모션 및 스윙도르래·전용로프 풀세트 선주문 유도' },
+      3: { title: '3월 · 건설·토목·산림 상반기 착공 성수기 진입', sectors: '건설 현장 · 산림청/지자체 · 한전 협력사', models: 'PCW-5000 · PCW-4000 · DU-250', pitch: '오후 3시 이전 결제 당일 경동화물 출고 배지 전면 배치 + 2배 배력 풀세트 주력' },
+      4: { title: '4월 · 야외 엔진윈치·자재양중기 상반기 피크', sectors: '산림 벌목 · 송배전 철탑 · 비계/옥상 자재양중', models: 'PCW-5000 · VF-155 · DU-250 · CP-500', pitch: '고효율 키워드 입찰가 상향 및 본체+도르래+로프 PRO 세트 객단가 극대화' },
+      5: { title: '5월 · 야외 공사·농업/임업·행사 무대장비 성수기', sectors: '조경/임업 · 공연/무대 호이스트 · 건설 현장', models: 'PCW-5000 · LK 호이스트 · DU-300A', pitch: '현장 4컷 시공사진 + 을지로 직영 정비실 신뢰 블록으로 저가 직구품과 차별화' },
+      6: { title: '6월 · 장마·태풍 대비 배수/복구 & 방수/스텐 수요', sectors: '지자체 방재 · 119/구난 · 수산/선박', models: 'PCW-3000LI · DV-9000 · 스텐 수동윈치', pitch: '습기·우천 환경 내구성 강조 및 관공서 긴급 수의계약 비교견적 즉시 대응' },
+      7: { title: '7월 · 장마·폭염기 실내·지하 무매연 작업 집중', sectors: '지하 공동구 · 터널 · 공장 설비보전', models: 'PCW-3000LI · APW-6000 · LK/극동 호이스트', pitch: '무매연·저소음 배터리 캡스턴과 공장 하계 보수용 체인호이스트 집중 공략' },
+      8: { title: '8월 · 태풍 복구 & 하반기 착공 사전 견적', sectors: '복구 현장 · 공장 설비교체 · 하반기 공사', models: 'PCW-5000 · DV-9000 · 유압스태커', pitch: '긴급 화물 직송·부품 즉시 수급 강점 강조 및 하반기 대량 발주 사전 견적' },
+      9: { title: '9월 · 가을 건설·벌목·케이블 포설 2차 성수기', sectors: '산림 벌목 · 통신/전력 포설 · 건설 현장', models: 'PCW-5000 · PCW-5000HS · VF-150', pitch: '고속 케이블 포설(PCW-5000HS) 및 산림 자동정렬(VF-150) 타겟 키워드 확대' },
+      10: { title: '10월 · 연중 최대 B2B·관공서 발주 피크', sectors: '산림청 · 한전 · 건설 공무팀 · 조달청', models: 'PCW-5000 · PCW-3000LI · DU-250', pitch: '주력 5종 안전재고 선제 확보 + 법인카드/세금계산서 즉시 발행 동선 최적화' },
+      11: { title: '11월 · 동절기 전 마감 공사 & 관공서 불용예산 집행 시작', sectors: '지자체/공기업 · 산림조합 · 공장 보수', models: 'PCW-3000LI · PCW-5000 · 고소작업대', pitch: '연말 예산 소진용 패키지(본체+도르래+로프+수납가방) 품의서·규격서 즉시 지원' },
+      12: { title: '12월 · 관공서 연말 예산 마감 & 동절기 제설/실내 양중', sectors: '관공서/공기업 연말 집행 · 제설 특장차 · 실내 인테리어', models: 'PCW-3000LI · DU-250 · DV-9000', pitch: '당일 전자세금계산서·비교견적서 5분 발행으로 연말 잔여 예산 발주 100% 흡수' }
+    };
+
+    function renderSeasonCalendar() {
+      const nowM = new Date().getMonth() + 1;
+      const badge = document.getElementById('seasonNowBadge');
+      if (badge) badge.textContent = `현재 ${nowM}월`;
+      const pills = document.getElementById('seasonMonthPills');
+      if (pills) {
+        pills.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const m = i + 1;
+          const cls = `m-pill${m === nowM ? ' now' : ''}${m === SELECTED_SEASON_MONTH ? ' active' : ''}`;
+          return `<button type="button" class="${cls}" onclick="pickSeasonMonth(${m})">${m}월</button>`;
+        }).join('');
+      }
+      const d = SEASON_DATA[SELECTED_SEASON_MONTH] || SEASON_DATA[nowM];
+      const box = document.getElementById('seasonDetailBox');
+      if (box && d) {
+        box.innerHTML = `
+          <div style="font-weight:900;color:#07225a;margin-bottom:5px;">${escapeHtml(d.title)}</div>
+          <div style="color:#334155;"><b>핵심 업종:</b> ${escapeHtml(d.sectors)}</div>
+          <div style="color:#1d4ed8;margin-top:3px;"><b>주력 추천:</b> ${escapeHtml(d.models)}</div>
+          <div style="color:#059669;margin-top:4px;font-weight:700;">💡 ${escapeHtml(d.pitch)}</div>
+        `;
+      }
+    }
+    window.pickSeasonMonth = function(m) { SELECTED_SEASON_MONTH = m; renderSeasonCalendar(); };
+    window.askSeasonStrategy = function() {
+      const d = SEASON_DATA[SELECTED_SEASON_MONTH];
+      if (!d) return;
+      sendQuickQuestion(`${SELECTED_SEASON_MONTH}월 시즌(${d.title})에 맞춰 ${d.models} 중심으로 관공서·B2B·스마트스토어 매출을 극대화할 구체적 키워드·번들·재고 전략을 짜줘.`);
+    };
+
+    const BUNDLE_PRESETS = {
+      'PCW-5000': { price: 295, cost: 225 },
+      'PCW-3000LI': { price: 265, cost: 198 },
+      'DU-250': { price: 58, cost: 39 },
+      'VF-150': { price: 320, cost: 240 }
+    };
+    window.applyBundlePreset = function() {
+      const code = document.getElementById('simPreset')?.value || 'PCW-5000';
+      const p = BUNDLE_PRESETS[code] || BUNDLE_PRESETS['PCW-5000'];
+      document.getElementById('simPrice').value = p.price;
+      document.getElementById('simCost').value = p.cost;
+      calcBundleSim();
+    };
+    window.calcBundleSim = function() {
+      const price = Math.max(0, Number(document.getElementById('simPrice')?.value || 0));
+      const cost = Math.max(0, Number(document.getElementById('simCost')?.value || 0));
+      const qty = Math.max(1, Number(document.getElementById('simQty')?.value || 1));
+      let addSell = 0, addCost = 0;
+      document.querySelectorAll('.sim-chk:checked').forEach(ch => {
+        addSell += Number(ch.dataset.sell || 0);
+        addCost += Number(ch.dataset.cost || 0);
+      });
+      const baseProfit = price - cost;
+      const bundleSell = price + addSell;
+      const bundleProfit = baseProfit + (addSell - addCost);
+      const extraMonthly = (addSell - addCost) * qty;
+      const box = document.getElementById('simResultBox');
+      if (box) {
+        box.innerHTML = `
+          <div><div style="font-size:11px;color:#475569;font-weight:700;">단품 건당 순익</div><div style="font-size:14px;font-weight:900;color:#334155;">${baseProfit.toLocaleString()}만 원</div></div>
+          <div><div style="font-size:11px;color:#475569;font-weight:700;">번들 판매가 / 건당 순익</div><div class="sim-res-num">${bundleSell.toLocaleString()}만 / ${bundleProfit.toLocaleString()}만</div></div>
+          <div style="grid-column:span 2;border-top:1px dashed #93c5fd;padding-top:6px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:800;color:#1e3a8a;">월 ${qty}건 번들 전환 시 추가 순이익</span>
+            <span style="font-size:15px;font-weight:900;color:#059669;">+${extraMonthly.toLocaleString()}만 원 / 월</span>
+          </div>
+        `;
+      }
+    };
+    window.askBundleSimStrategy = function() {
+      const code = document.getElementById('simPreset')?.value || 'PCW-5000';
+      const addons = Array.from(document.querySelectorAll('.sim-chk:checked')).map(c => c.dataset.name);
+      const qty = document.getElementById('simQty')?.value || 8;
+      sendQuickQuestion(`${code} 본체에 [${addons.join(' + ') || '필수 부속'}]을 묶은 번들 세트로 월 ${qty}건 이상 전환시키기 위한 스마트스토어 옵션 구성과 전화·상세페이지 설득 멘트를 짜줘.`);
+    };
+
+    function renderWasteKeywordDiag(keywords, isLive) {
+      const badge = document.getElementById('diagSourceBadge');
+      const sumEl = document.getElementById('diagSummaryLine');
+      const listEl = document.getElementById('diagKeywordList');
+      if (!listEl) return;
+      const srcList = (keywords && keywords.length) ? keywords : [
+        { keyword: '엔진윈치 PCW5000', roas: 1480, cost: 145000 },
+        { keyword: '무선배터리윈치', roas: 1290, cost: 98000 },
+        { keyword: '220V 전동윈치', roas: 960, cost: 172000 },
+        { keyword: '저가미니윈치', roas: 290, cost: 165000 },
+        { keyword: '중고호이스트', roas: 120, cost: 92000 }
+      ];
+      LAST_DIAG_KEYWORDS = srcList;
+      if (badge) {
+        badge.textContent = isLive ? 'LIVE 실측' : '참고 샘플';
+        badge.style.background = isLive ? '#d1fae5' : '#f1f5f9';
+        badge.style.color = isLive ? '#065f46' : '#475569';
+      }
+      const goods = srcList.filter(k => Number(k.roas || 0) >= 600).sort((a, b) => Number(b.roas || 0) - Number(a.roas || 0)).slice(0, 3);
+      const bads = srcList.filter(k => Number(k.cost || 0) > 0 && Number(k.roas || 0) < 300).sort((a, b) => Number(b.cost || 0) - Number(a.cost || 0)).slice(0, 3);
+      const wasteSum = bads.reduce((s, k) => s + Number(k.cost || 0), 0);
+      if (sumEl) {
+        sumEl.innerHTML = bads.length
+          ? `⚠️ 저효율(ROAS 300% 미만) 추정 낭비비 <span style="color:#dc2626;">₩${Math.round(wasteSum / 1000).toLocaleString()}k</span> (${bads.length}개 키워드)`
+          : `✅ 현재 ROAS 300% 미만 낭비 키워드가 감지되지 않았습니다.`;
+      }
+      const rows = [
+        ...bads.map(k => `<div class="diag-item bad"><span>🚨 ${escapeHtml(k.keyword)}</span><span>ROAS ${k.roas || 0}% · ₩${Math.round(Number(k.cost || 0) / 1000)}k</span></div>`),
+        ...goods.map(k => `<div class="diag-item good"><span>🔥 ${escapeHtml(k.keyword)}</span><span>ROAS ${k.roas || 0}% · ₩${Math.round(Number(k.cost || 0) / 1000)}k</span></div>`)
+      ];
+      listEl.innerHTML = rows.join('');
+    }
+    window.askWasteKeywordStrategy = function() {
+      const bads = LAST_DIAG_KEYWORDS.filter(k => Number(k.cost || 0) > 0 && Number(k.roas || 0) < 300).slice(0, 4);
+      const goods = LAST_DIAG_KEYWORDS.filter(k => Number(k.roas || 0) >= 600).slice(0, 3);
+      const badTxt = bads.map(k => `${k.keyword}(ROAS ${k.roas}%, 광고비 ${Math.round(k.cost/1000)}천원)`).join(', ') || '저효율 일반 키워드';
+      const goodTxt = goods.map(k => `${k.keyword}(ROAS ${k.roas}%)`).join(', ') || '주력 고효율 키워드';
+      sendQuickQuestion(`현재 저효율 키워드 [${badTxt}]의 낭비 광고비를 줄이고(제외어·입찰 하향), 효자 키워드 [${goodTxt}] 중심으로 예산을 재배치하는 실전 네이버 검색광고 액션 플랜을 짜줘.`);
+    };
+
     renderMatrix();
     renderKeywordRoasSvg([], false);
+    renderSeasonCalendar();
+    calcBundleSim();
+    renderWasteKeywordDiag([], false);
+    loadCatalogFull377();
     if (!restorePersistedChatHistory()) {
       seedInitialGreeting();
     }
@@ -1499,15 +1981,15 @@ JSON: {"headline":"핵심요약 35자","reply":"상세 대화형 전략 5~7문�
         });
       }
 
-      // Keep server-hosted 7-app launcher links pointed cleanly when opened on Railway/localhost
-      const isSrv = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.up.railway.app'));
+      // Keep server-hosted 7-app launcher links pointed cleanly when opened on Render/localhost
+      const isSrv = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || (location.hostname.endsWith('.up.railway.app') || location.hostname.endsWith('.onrender.com')));
       const hubEl = document.getElementById('oraPwaHubLink');
       if (hubEl && isSrv) hubEl.href = '/apps/';
       const iconEl = document.getElementById('oraPwaModalIcon');
       if (iconEl) {
         iconEl.onerror = function() {
           this.onerror = null;
-          this.src = isSrv ? '/pwa/' + APP_KEY + '/icon-192.png' : ('https://naver-store-ai-manager-production.up.railway.app/pwa/' + APP_KEY + '/icon-192.png');
+          this.src = isSrv ? '/pwa/' + APP_KEY + '/icon-192.png' : ('https://oratech-manager.onrender.com/pwa/' + APP_KEY + '/icon-192.png');
         };
       }
 
